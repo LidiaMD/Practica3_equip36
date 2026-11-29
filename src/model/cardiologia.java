@@ -4,9 +4,9 @@ public class cardiologia extends pacient {
     
     private int minuts;
 
-    public cardiologia(String nom, int edat){
+    public cardiologia(String nom, int edat, boolean alergia, int min){
       super(nom, edat);
-      minuts = 0;
+      minuts = min;
 
  
     }
@@ -20,11 +20,17 @@ public class cardiologia extends pacient {
 
 
 
-
     public int getMinuts() {
         return minuts;
     }
 
     public void setMinuts(int minuts) {
         this.minuts = minuts;
-    }}
+    }
+
+    public double grauUrgencia(){
+        return (getEdat()/20.0)+((minuts/5) * 0.1);
+    }
+
+}
+

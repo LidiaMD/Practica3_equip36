@@ -5,12 +5,14 @@ public class pacient  {
 private String nom;
 private int edat;
 private boolean alergia;
+private double grauUrgencia;
 
 public pacient(String nom, int edat){
 
  this.nom = nom;
  this.edat = edat;
  alergia = false;
+
  //codi
  
 }
@@ -22,6 +24,10 @@ public String getNom() {
 
 public int getEdat() {
     return edat;
+}
+
+public double getGrauUrgencia(){
+    return grauUrgencia;
 }
 
 public boolean isAlergia() {
@@ -39,7 +45,12 @@ public String toString() {
 
 public double grauUrgencia(){
    //getter i setter 
-    return (edat/20);
+    grauUrgencia=(edat/20.0);
+    return grauUrgencia;
+}
+
+public double incrementarUrgencia(double punts){
+    return grauUrgencia+punts;
 }
 
 
