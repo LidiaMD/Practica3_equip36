@@ -25,13 +25,16 @@ public class LlistaPacients{
 
     public void incrementarUrgencia(double punts){
         for(int i=0; i<numPacients; i++){
-            llista[i].grauUrgencia()=llista[i].getGrauUrgencia+punts;
+            llista[i].incrementarUrgencia(punts);
         }
     }
 
     public void getPacientsSala(){
-        System.out.println(llista);
+        for (int i=0; i<numPacients; i++){
+            System.out.println(llista[i]);
         }
+        
+    }
 
 
 }

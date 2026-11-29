@@ -3,6 +3,10 @@ package aplicacio;
 import java.util.Scanner;
 
 import llista.LlistaPacients;
+import model.altres;
+import model.traumatologia;
+import model.cardiologia;
+import model.*;
 
 public class aplicacioUrgencies{
     static Scanner teclat = new Scanner(System.in);
@@ -10,7 +14,6 @@ public class aplicacioUrgencies{
        LlistaPacients llistaPac = new LlistaPacients(30);
 
         // Classe main. Aqui serà on s'entrin les dades per poder executrar el programa.
-        llistaPac.afegirPacient(null);
 
         //utilitzem el menú
         int numero;
@@ -21,24 +24,43 @@ public class aplicacioUrgencies{
                 case 1:
                     String nom;
                     int edat;
-                    boolean alergia;
+                    String especialitat;
+                    pacient p;
                     System.out.println("Digues les dades del nou pacient");
                     System.out.println("Com es diu");
                     nom=teclat.nextLine();
                     System.out.println("Quants anys te?");
                     edat=Integer.parseInt(teclat.nextLine());
+                    System.out.println("Quina és l'especialitat? digues ginecologia, cardiologia, traumatologia o altres");
+                    especialitat=teclat.nextLine();
+                    switch(especialitat){
+                        case "ginecologia":
+                            p = new ginecologia(nom, edat);
+                            break;
+                        case "cardiologia":
+                            p = new cardiologia(nom, edat);
+                            break;
+                        case "traumatologia":
+                            p = new traumatologia(nom, edat);
+                            break;
+                        case "altres":
+                           p = new altres(nom, edat);
+                           break;
+                    }
 
-                    llistaPac.afegirPacient(nom, edat);
+                    llistaPac.afegirPacient(p);
+                    break;
                     
-                    //System.out.println("");
                 case 2:
-                    //codi´
+                    llistaPac.assignarGrauUrgencia();
+                    break;
 
                 case 3: 
                     int grau;
                     System.out.println("Quin és el grau d'urgència que vols incrementar");
                     grau=Integer.parseInt(teclat.nextLine());
                     llistaPac.incrementarUrgencia(grau);
+                    break;
                 case 4:
                     // codi
                 case 5: 
@@ -47,6 +69,7 @@ public class aplicacioUrgencies{
                     //codi
                 case 7:
                     llistaPac.getPacientsSala();
+                    break;
                 case 8:
                     //codi
                 case 9:
@@ -56,7 +79,10 @@ public class aplicacioUrgencies{
                 case 11:
                     //codi
             }
+            mostraMenu();
+            numero=Integer.parseInt(teclat.nextLine());
         }
+       
     }
 
 

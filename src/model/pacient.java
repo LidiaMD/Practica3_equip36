@@ -50,7 +50,8 @@ public double grauUrgencia(){
 }
 
 public double incrementarUrgencia(double punts){
-    return grauUrgencia+punts;
+    grauUrgencia=grauUrgencia+punts;
+    return grauUrgencia;
 }
 
 
