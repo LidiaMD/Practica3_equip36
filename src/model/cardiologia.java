@@ -8,8 +8,8 @@ public class cardiologia extends pacient {
       super(nom, edat);
       minuts = min;
 
- 
     }
+
     @Override
     public String toString() {
         return "cardiologia [minuts=" + minuts + ", getMinuts()=" + getMinuts() + ", getNom()=" + getNom()
@@ -29,6 +29,7 @@ public class cardiologia extends pacient {
     }
 
     public double grauUrgencia(){
+        //fer amb super
         return (getEdat()/20.0)+((minuts/5) * 0.1);
     }
 

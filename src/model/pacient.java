@@ -8,7 +8,7 @@ private boolean alergia;
 private double grauUrgencia;
 
 public pacient(String nom, int edat){
-
+//modificar constructor segons el tipus de malaltia
  this.nom = nom;
  this.edat = edat;
  alergia = false;

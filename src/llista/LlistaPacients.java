@@ -13,6 +13,7 @@ public class LlistaPacients{
     }
 
     public void afegirPacient(pacient pac){
+        //falta fer còpia a pac
         llista[numPacients]=pac;
         numPacients++;
     }
@@ -30,6 +31,7 @@ public class LlistaPacients{
     }
 
     public void getPacientsSala(){
+        //s'ha de fer com a mètode toString
         for (int i=0; i<numPacients; i++){
             System.out.println(llista[i]);
         }

@@ -35,6 +35,9 @@ public class aplicacioUrgencies{
                     especialitat=teclat.nextLine();
                     switch(especialitat){
                         case "ginecologia":
+                            //pregunta primer fill
+                            //pregunta diabetis
+                            //decidir si setters o posat a capçalera
                             p = new ginecologia(nom, edat);
                             break;
                         case "cardiologia":

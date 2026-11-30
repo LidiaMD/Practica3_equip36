@@ -5,6 +5,7 @@ private boolean esPrimerFill;
 private boolean diabetesGestional;
 
 public ginecologia(String nom, int edat){
+  
  super(nom, edat);
  esPrimerFill = false;
  diabetesGestional = false;
@@ -62,19 +63,14 @@ public String toString(){
 
 public double grauUrgencia(){
    
-    double urg;
+    double urg=super.grauUrgencia();
     if(esPrimerFill){
-      urg = (getEdat()/20) +0.3;
+      urg = urg +0.3;
     }
     if(isDiabetesGestional()){
-      urg = (getEdat()/20)+0.5;
+      urg = urg +0.5;
     }
-    if((isDiabetesGestional())&&(EsPrimerFill())){
-      urg = (getEdat()/20)+0.5+0.3;
-    }
-    else{
-      urg = getEdat()/20;
-    }
+
 
     return urg;
 }
