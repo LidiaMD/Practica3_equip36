@@ -49,6 +49,7 @@ public class aplicacioUrgencies{
                         case "altres":
                            p = new altres(nom, edat);
                            break;
+                           
                     }
 
                     llistaPac.afegirPacient(p);
