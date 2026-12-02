@@ -30,7 +30,7 @@ public class cardiologia extends pacient {
 
     public double grauUrgencia(){
         //fer amb super
-        return (getEdat()/20.0)+((minuts/5) * 0.1);
+        return (super.grauUrgencia()+((minuts/5) * 0.1));
     }
 
 }

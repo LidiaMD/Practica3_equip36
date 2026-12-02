@@ -14,7 +14,7 @@ public class LlistaPacients{
 
     public void afegirPacient(pacient pac){
         //falta fer còpia a pac
-        llista[numPacients]=pac;
+        llista[numPacients]= pac.copia();
         numPacients++;
     }
 
@@ -23,8 +23,8 @@ public class LlistaPacients{
            llista[i].grauUrgencia();
         }
     }
-
-    public void incrementarUrgencia(double punts){
+    
+    public void incrementarUrgencia(double punts){ //e
         for(int i=0; i<numPacients; i++){
             llista[i].incrementarUrgencia(punts);
         }

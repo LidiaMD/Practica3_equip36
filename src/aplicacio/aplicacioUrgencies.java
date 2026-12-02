@@ -3,9 +3,6 @@ package aplicacio;
 import java.util.Scanner;
 
 import llista.LlistaPacients;
-import model.altres;
-import model.traumatologia;
-import model.cardiologia;
 import model.*;
 
 public class aplicacioUrgencies{
@@ -26,11 +23,12 @@ public class aplicacioUrgencies{
                     int edat;
                     String especialitat;
                     pacient p;
+
                     System.out.println("Digues les dades del nou pacient");
-                    System.out.println("Com es diu");
+                    System.out.println("Com es diu"); 
                     nom=teclat.nextLine();
-                    System.out.println("Quants anys te?");
-                    edat=Integer.parseInt(teclat.nextLine());
+                    System.out.println("Quants anys te?");//No pot ser negatiu, caracter superior a 120, nombre no enter , etc...
+                    edat=Integer.parseInt(teclat.nextLine())
                     System.out.println("Quina és l'especialitat? digues ginecologia, cardiologia, traumatologia o altres");
                     especialitat=teclat.nextLine();
                     switch(especialitat){
@@ -52,11 +50,12 @@ public class aplicacioUrgencies{
                            
                     }
 
-                    llistaPac.afegirPacient(p);
+                    llistaPac.afegirPacient(p.copia);
                     break;
                     
                 case 2:
                     llistaPac.assignarGrauUrgencia();
+                
                     break;
 
                 case 3: 
@@ -90,20 +89,20 @@ public class aplicacioUrgencies{
     }
 
 
-    public static void mostraMenu(){
-       System.out.println("Què vols fer?");
-       System.out.println("1. Afegir dades d'un pacient");
-       System.out.println("2. Assignar un grau d'urgència a un pacient"); 
-       System.out.println("3. Incrementar grau d'urgència a tothom"); 
-       System.out.println("4. Treure pacient més urgent de llista espera");
-       System.out.println("5. Guardar la informacio de pacients en un document");
-       System.out.println("6. Carregar dades pacients des de fitxer");
-       System.out.println("7. Mostrar sala d'espera");
-       System.out.println("8. Quants pacients tinc d'especialitat?");
-       System.out.println("9. Quin es grau urgencia major d'especialitat");
-       System.out.println("10. Quants pacients hi ha amb al·lèrgies?");
-       System.out.println("11. Quants pacients de cardio hi ha amb més de 10 min després inici de símptomes?");
-       System.out.println("12. Sortir");           
-    }
+  public static void mostraMenu(){
+    System.out.println("Què vols fer?\n" +
+        "1. Afegir dades d'un pacient\n" +
+        "2. Assignar un grau d'urgència a un pacient\n" +
+        "3. Incrementar grau d'urgència a tothom\n" +
+        "4. Treure pacient més urgent de llista espera\n" +
+        "5. Guardar la informació de pacients en un document\n" +
+        "6. Carregar dades pacients des de fitxer\n" +
+        "7. Mostrar sala d'espera\n" +
+        "8. Quants pacients tinc d'especialitat?\n" +
+        "9. Quin es grau urgencia major d'especialitat?\n" +
+        "10. Quants pacients hi ha amb al·lèrgies?\n" +
+        "11. Quants pacients de cardio hi ha amb més de 10 min després inici de símptomes?\n" +
+        "12. Sortir");
+}
 
 }

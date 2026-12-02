@@ -4,11 +4,12 @@ public class ginecologia extends pacient{
 private boolean esPrimerFill;
 private boolean diabetesGestional;
 
-public ginecologia(String nom, int edat){
+public ginecologia(String nom, int edat, boolean esPrimerFill, boolean diabetesGestional, boolean alergia){
   
  super(nom, edat);
- esPrimerFill = false;
- diabetesGestional = false;
+ this.esPrimerFill = esPrimerFill;
+ this.diabetesGestional = diabetesGestional;
+ this.setAlergia(alergia);
  
  
 }
@@ -21,7 +22,7 @@ public void setEsPrimerFill(boolean esPrimerFill) {
     this.esPrimerFill = esPrimerFill;
 }
 
-public boolean isDiabetesGestional() {
+public boolean EsDiabetesGestional() {
     return diabetesGestional;
 }
 
@@ -29,9 +30,9 @@ public void setDiabetesGestional(boolean diabetesGestional) {
     this.diabetesGestional = diabetesGestional;
 }
 public String toString(){
-   String t;
    String t2;
    String t3;
+   String t;
 
    if(esPrimerFill){
     t = "si";
@@ -48,7 +49,7 @@ public String toString(){
      t2 = "No";
    }
 
-   if(isDiabetesGestional()){
+   if(EsDiabetesGestional()){
      t3 = "si";
 
    }
@@ -57,7 +58,7 @@ public String toString(){
    }
    
 
-   return (super.toString()+"Primer fill: "+ t+ "Té diabetes gestional: "+t3);
+   return (super.toString()+"Primer fill: "+ t+ "Té diabetes gestional: "+t3+ "És alèrgic: "+ t2);
 
 }
 
@@ -65,10 +66,10 @@ public double grauUrgencia(){
    
     double urg=super.grauUrgencia();
     if(esPrimerFill){
-      urg = urg +0.3;
+      urg += 0.3;
     }
-    if(isDiabetesGestional()){
-      urg = urg +0.5;
+    if(EsDiabetesGestional()){
+      urg += 0.5;
     }
 
 
