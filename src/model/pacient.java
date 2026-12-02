@@ -8,11 +8,11 @@ private boolean alergia;
 private double grauUrgencia;
 private int codi;
 
-public pacient(String nom, int edat){
+public pacient(String nom, int edat, boolean alergia){
 //modificar constructor segons el tipus de malaltia
  this.nom = nom;
  this.edat = edat;
- alergia = false;
+ this.alergia = alergia;
  codi = 1;
 
  //codi
@@ -64,6 +64,6 @@ public double incrementarUrgencia(double punts){
     return grauUrgencia;
 }
 public pacient copia(){
-    return new pacient(this.nom, this.edat);
+    return new pacient(this.nom, this.edat, this.alergia);
 }
 }

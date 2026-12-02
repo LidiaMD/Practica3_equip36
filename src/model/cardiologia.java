@@ -4,9 +4,11 @@ public class cardiologia extends pacient {
     
     private int minuts;
 
-    public cardiologia(String nom, int edat, boolean alergia, int min){
-      super(nom, edat);
-      minuts = min;
+    public cardiologia(String nom, int edat, boolean alergia, int minuts){
+      super(nom, edat, alergia);
+      this.minuts = minuts;
+
+      
 
     }
 

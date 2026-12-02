@@ -4,10 +4,9 @@ public class traumatologia extends pacient{
 private String zonaLesio;
 
 
-public traumatologia(String nom, int edat){
- super(nom, edat);
- zonaLesio = "";
- 
+public traumatologia(String nom, int edat, boolean alergia, String zonaLesio ){
+ super(nom, edat, alergia);
+ this.zonaLesio = zonaLesio;
     
 }
 

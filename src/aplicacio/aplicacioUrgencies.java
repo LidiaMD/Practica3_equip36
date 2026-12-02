@@ -1,8 +1,10 @@
 package aplicacio;
 
+import java.net.CacheRequest;
 import java.util.Scanner;
 
 import llista.LlistaPacients;
+import llista.LlistaPacientsException;
 import model.*;
 
 public class aplicacioUrgencies{
@@ -13,45 +15,230 @@ public class aplicacioUrgencies{
         // Classe main. Aqui serà on s'entrin les dades per poder executrar el programa.
 
         //utilitzem el menú
-        int numero;
+        int numero = 0;
         mostraMenu();
+        boolean CaseCorrecte = false;
+        
+
+    while(!CaseCorrecte){
+        try{
         numero=Integer.parseInt(teclat.nextLine());
+        if((numero> 12)||(numero<0)){
+            throw new LlistaPacientsException("Les opcions van de 0 a 12. Intenta-ho de nou:");
+        }
+        else{
+             CaseCorrecte = true;
+        }
+       
+        }catch(NumberFormatException e){
+        System.out.println("Introdueix un nombre valid.\n");
+        }
+        catch (LlistaPacientsException e){
+            System.out.println(e.getMessage());
+        }
+
+    }
+
+
+
         while (numero !=12){
             switch(numero){
                 case 1:
-                    String nom;
-                    int edat;
-                    String especialitat;
-                    pacient p;
+                    String nom = "";
+                    int edat=0;
+                    String alergia= "";
+                    boolean alergiaBoolea = false;
+                    int especialitat= 0;
+                    boolean EdatCorrecta = false;
+                    pacient p = null;
 
-                    System.out.println("Digues les dades del nou pacient");
-                    System.out.println("Com es diu"); 
+                    System.out.println("Digues les dades del nou pacient\\n");
+                    System.out.println("Com es diu?\n"); 
                     nom=teclat.nextLine();
-                    System.out.println("Quants anys te?");//No pot ser negatiu, caracter superior a 120, nombre no enter , etc...
-                    edat=Integer.parseInt(teclat.nextLine())
-                    System.out.println("Quina és l'especialitat? digues ginecologia, cardiologia, traumatologia o altres");
-                    especialitat=teclat.nextLine();
-                    switch(especialitat){
-                        case "ginecologia":
-                            //pregunta primer fill
-                            //pregunta diabetis
-                            //decidir si setters o posat a capçalera
-                            p = new ginecologia(nom, edat);
-                            break;
-                        case "cardiologia":
-                            p = new cardiologia(nom, edat);
-                            break;
-                        case "traumatologia":
-                            p = new traumatologia(nom, edat);
-                            break;
-                        case "altres":
-                           p = new altres(nom, edat);
-                           break;
-                           
+                    System.out.println("Quants anys te?\n");//No pot ser negatiu, caracter superior a 120, nombre no enter , etc...
+                    
+                    while(!EdatCorrecta){
+                    try{
+                     edat=Integer.parseInt(teclat.nextLine());
+
+                    if(edat>120){
+                     throw new LlistaPacientsException("Introdueix una edat vàlida!");
+                    }
+                    EdatCorrecta = true;
+                    }
+                    catch(NumberFormatException e){
+                        System.out.println("Introdueix un numero valid.");
+                    }
+                    catch(LlistaPacientsException e){
+                        System.out.println(e.getMessage());
+                    }
+                   }
+                    
+                    
+                    System.out.println("Té al·lèrgies? ");
+
+                    boolean AlergiaCorrecte = false;
+                    while(!AlergiaCorrecte){
+                    try{
+                         alergia=teclat.nextLine();
+                         if(alergia.equalsIgnoreCase("true")){
+                            alergiaBoolea = true;
+                            AlergiaCorrecte = true;
+                         }
+                         if(alergia.equalsIgnoreCase("false")){
+                            alergiaBoolea = false;
+                            AlergiaCorrecte = true;
+                         }
+                         else{
+                            throw new LlistaPacientsException("Introdueix (true/false)");
+                         }
+                        
+                    }
+                    catch(NumberFormatException e){
+                        System.out.println("Introdueix un valor vàlid (true/false).");
+                    }
+                    catch(LlistaPacientsException e){
+                        System.out.println(e.getMessage());
+                      
+                    }
+                }
+                    System.out.println("Quina és l'especialitat?\n"
+                                      + "1 per a ginecologia.\n"
+                                      + "2 per a cardiologia.\n"
+                                      + "3 per a traumatologia.\n"
+                                      + "4 per a altres");
+                    
+                        
+                    
+                    boolean especialitatCorrecta = false;
+                    while(!especialitatCorrecta){
+                     
+                    try{
+
+                    especialitat= Integer.parseInt(teclat.nextLine());
+                        if((especialitat >4)||(especialitat <1)){
+                           throw new LlistaPacientsException("Tria un numero entre 1 i 4. Intenta-ho de nou:");
+                        }else{
+                        especialitatCorrecta = true;
+                        }
+                    }
+                    catch(LlistaPacientsException e){
+                        System.out.println(e.getMessage());
+                    }
+                    catch(NumberFormatException e){
+                        System.out.println("Introdueix un numero valid.");
                     }
 
-                    llistaPac.afegirPacient(p.copia);
+                    }  
+                    
+                    switch(especialitat){
+                        case 1:
+                            //pregunta primer fill
+                            System.out.println("Es el primer fill? (true/false)");
+            
+                            boolean esPrimerFill = false;
+                            String Fill;
+                            // fer servir la mateixa logica que alergia
+                            boolean PrimerFillCorrecte = false;
+                    while(!PrimerFillCorrecte){
+                    try{
+                         Fill=teclat.nextLine();
+                         if(Fill.equalsIgnoreCase("true")){
+                            esPrimerFill = true;
+                            PrimerFillCorrecte = true;
+                         }
+                         if(Fill.equalsIgnoreCase("false")){
+                            esPrimerFill = false;
+                            PrimerFillCorrecte = true;
+                         }
+                         else{
+                            throw new LlistaPacientsException("Introdueix (true/false)");
+                         }
+                        
+                     
+                        }
+                        catch(NumberFormatException e){
+                        System.out.println("Introdueix un valor vàlid (true/false).");
+                        }
+                        catch(LlistaPacientsException e){
+                        System.out.println(e.getMessage());
+                      
+                         }
+                        }
+                    
+        
+
+                            //pregunta diabetis
+                            System.out.println("Té diabetis? (true/false)");
+
+                            boolean diabetisGestional = false;
+                            String diabetis;
+                            boolean DiabetisCorrecte = false;
+                    while(!DiabetisCorrecte){
+                    try{
+                         diabetis=teclat.nextLine();
+                         if(diabetis.equalsIgnoreCase("true")){
+                            diabetisGestional = true;
+                            DiabetisCorrecte = true;
+                         }
+                         if(diabetis.equalsIgnoreCase("false")){
+                            diabetisGestional = false;
+                            DiabetisCorrecte = true;
+                         }
+                         else{
+                            throw new LlistaPacientsException("Introdueix (true/false)");
+                         }
+                        }
+                         catch(NumberFormatException e){
+                          System.out.println("Introdueix un valor vàlid (true/false).");
+                         }catch(LlistaPacientsException e){
+                           System.out.println(e.getMessage());
+                         }
+                        }
+
+                            //decidir si setters o posat a capçalera
+                            p = new ginecologia(nom, edat, alergiaBoolea, esPrimerFill, diabetisGestional);
+                            break;
+                        case 2:
+   
+                            
+                            System.out.println("Quants minuts han passat des de l'inici de les simptomes?\n");
+                            int m= 0;
+                            try{
+                              m = Integer.parseInt(teclat.nextLine());
+                            }
+                            catch(NumberFormatException e){
+                                System.out.println("Introdueix un numero valid.");
+                            }
+                            p = new cardiologia(nom, edat, alergiaBoolea, m);
+                            break;
+                        case 3:
+
+                            System.out.println("En quina zona del cos té la lesió?\n");
+                            String zonaLesionada = teclat.nextLine();
+                            p = new traumatologia(nom, edat, alergiaBoolea, zonaLesionada);
+                            break;
+                        case 4:
+
+                           System.out.println("Anoti una breu explicació.\n");
+                           String explicacio = teclat.nextLine();
+                           p = new altres(nom, edat, alergiaBoolea, explicacio);
+                           break;
+                    }       
+                    
+                  
+                
+                   if(p != null){
+                    try{
+                    llistaPac.afegirPacient(p.copia());
+                    }
+                     catch(LlistaPacientsException e){
+                    System.out.println(e.getMessage());
+                     }
+                   }
+                    
                     break;
+                
                     
                 case 2:
                     llistaPac.assignarGrauUrgencia();
@@ -70,6 +257,58 @@ public class aplicacioUrgencies{
                     //codi
                 case 6:
                     //codi
+                    try {
+                       java.io.File arxiu = new java.io.File("Exemple.csv");
+                        Scanner lector = new Scanner(arxiu);
+
+                        while(lector.hasNextLine()){
+                            String linia = lector.nextLine();
+                            String dades[] = linia.split(";");
+
+                            //ginecologia, Maria Lopez, 30, false, true, false
+                            String tipusEspecialitat = dades[0];
+                            String nomPacient = dades[1];
+                            int edatPacient = Integer.parseInt(dades[2]);
+                            boolean alergiaPacient = Boolean.parseBoolean(dades[3]);
+                            boolean primerFillPacient;
+                            boolean diabetisPacient;
+                            int minutsPacient;
+                            String zonaPacient;
+                            String explicacioPacient;
+
+                //(String nom, int edat, boolean alergia,  boolean esPrimerFill, boolean diabetisGestional)
+                            if(tipusEspecialitat.equalsIgnoreCase("ginecologia")){
+                                primerFillPacient = Boolean.parseBoolean(dades[4]);
+                                diabetisPacient = Boolean.parseBoolean(dades[5]);
+                                llistaPac.afegirPacient(new ginecologia(nomPacient, edatPacient, alergiaPacient, primerFillPacient, diabetisPacient));
+                              
+                            }
+                            if(tipusEspecialitat.equalsIgnoreCase("traumatologia")){
+                                zonaPacient = dades[4];
+                                llistaPac.afegirPacient(new traumatologia(nomPacient, edatPacient, alergiaPacient, zonaPacient));
+                            }
+                            if(tipusEspecialitat.equalsIgnoreCase("cardiologia")){
+                                minutsPacient = Integer.parseInt(dades[4]);
+                                llistaPac.afegirPacient(new cardiologia(nomPacient, edatPacient, alergiaPacient, minutsPacient));
+                            }
+                            if(tipusEspecialitat.equalsIgnoreCase("altres")){
+                                explicacioPacient = dades[4];
+                                llistaPac.afegirPacient(new altres(nomPacient, edatPacient, alergiaPacient, explicacioPacient));
+                            }
+                       
+                        }
+
+                        lector.close();
+                    } 
+                    
+                    
+                    catch (Exception e) {
+                        System.out.println("Error al llegir el fitxer: " + e.getMessage());
+                    }
+                 
+                 break;
+
+                    
                 case 7:
                     llistaPac.getPacientsSala();
                     break;

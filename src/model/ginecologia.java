@@ -4,12 +4,11 @@ public class ginecologia extends pacient{
 private boolean esPrimerFill;
 private boolean diabetesGestional;
 
-public ginecologia(String nom, int edat, boolean esPrimerFill, boolean diabetesGestional, boolean alergia){
+public ginecologia(String nom, int edat, boolean alergia,  boolean esPrimerFill, boolean diabetisGestional){
   
- super(nom, edat);
+ super(nom, edat, alergia);
  this.esPrimerFill = esPrimerFill;
- this.diabetesGestional = diabetesGestional;
- this.setAlergia(alergia);
+ this.diabetesGestional = diabetisGestional;
  
  
 }
@@ -22,12 +21,12 @@ public void setEsPrimerFill(boolean esPrimerFill) {
     this.esPrimerFill = esPrimerFill;
 }
 
-public boolean EsDiabetesGestional() {
+public boolean EsDiabetisGestional() {
     return diabetesGestional;
 }
 
-public void setDiabetesGestional(boolean diabetesGestional) {
-    this.diabetesGestional = diabetesGestional;
+public void setDiabetisGestional(boolean diabetisGestional) {
+    this.diabetesGestional = diabetisGestional;
 }
 public String toString(){
    String t2;
@@ -49,7 +48,7 @@ public String toString(){
      t2 = "No";
    }
 
-   if(EsDiabetesGestional()){
+   if(EsDiabetisGestional()){
      t3 = "si";
 
    }
@@ -68,7 +67,7 @@ public double grauUrgencia(){
     if(esPrimerFill){
       urg += 0.3;
     }
-    if(EsDiabetesGestional()){
+    if(EsDiabetisGestional()){
       urg += 0.5;
     }
 

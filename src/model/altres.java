@@ -3,10 +3,10 @@ package model;
 public class altres extends pacient{
 private String explicacio;
 
-public altres(String nom, int edat){
- super(nom, edat);
+public altres(String nom, int edat, boolean alergia, String e ){
+ super(nom, edat, alergia);
 
- explicacio = "";
+ explicacio = e;
 
 
 }
