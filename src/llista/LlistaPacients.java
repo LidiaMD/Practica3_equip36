@@ -139,5 +139,21 @@ public class LlistaPacients{
         return n;
      }
 
+     public pacient pacMesUrgent(){
+        double max=0.0;
+        pacient pac;
+        int posicio;
+        for(int i=0; i<numPacients; i++){
+            if(llista[i].GrauUrgencia() > max){
+                pac=llista[i]
+                posicio=i;
+            }
+        }
+        for (int j= posicio; j<numPacients; j++){
+            llista[j]=llista[j+1];
+        }
+        return pac;
+     }
+
 }
 
