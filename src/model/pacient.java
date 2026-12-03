@@ -36,9 +36,7 @@ public int getEdat() {
     return edat;
 }
 
-public double getGrauUrgencia(){
-    return grauUrgencia;
-}
+
 
 public boolean isAlergia() {
     return alergia;
@@ -53,7 +51,7 @@ public String toString() {
     return "pacient [nom=" + nom + ", edat=" + edat + ", alergia=" + alergia + "]";
 }
 
-public double grauUrgencia(){
+public double GrauUrgencia(){
    //getter i setter 
     grauUrgencia=(edat/20.0);
     return grauUrgencia;
@@ -66,4 +64,5 @@ public double incrementarUrgencia(double punts){
 public pacient copia(){
     return new pacient(this.nom, this.edat, this.alergia);
 }
+
 }

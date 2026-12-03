@@ -25,6 +25,10 @@ public String toString() {
             + ", getEdat()=" + getEdat() + ", isAlergia()=" + isAlergia() + "]";
 }
 
+public altres copia(){
+  return(new altres(getNom(), getEdat(),isAlergia(), explicacio));
+}
+
 
 
 }

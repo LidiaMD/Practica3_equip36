@@ -25,8 +25,10 @@ public void setZonaLesio(String zonaLesio) {
 public String toString() {
   return (super.toString()+"traumatologia [zonaLesio=" + zonaLesio + "]");
 }
+public traumatologia copia(){
+  return(new traumatologia(getNom(), getEdat(),isAlergia(), zonaLesio));
 
-
+}
    
 
    

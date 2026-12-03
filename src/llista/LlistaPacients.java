@@ -1,5 +1,6 @@
 package llista;
 
+
 import model.pacient;
 
 public class LlistaPacients{
@@ -23,7 +24,7 @@ public class LlistaPacients{
 
     public void assignarGrauUrgencia(){
         for(int i=0; i<numPacients; i++){
-           llista[i].grauUrgencia();
+           llista[i].GrauUrgencia();
         }
     }
     
@@ -50,13 +51,93 @@ public class LlistaPacients{
     /*3. Consultes 1, 2 i 3 a LlistaPacients : 1) 
     Quants pacients tinc d'una certa especialitat 
     (indicada per paràmetre)? (retorna int). */
-    /* 
-     public int QuantsPacientsEspecialitat(){
+    
+     public int QuantsPacientsEspecialitat(String e){
           int num = 0;
-          for(int i=0; i<numPacients; i++){
-            if()
-          }
 
-     }*/
+          if(e.equalsIgnoreCase("ginecologia")){
+            for(int i= 0; i< numPacients; i++){
+                if(llista[i] instanceof model.ginecologia){
+                    num++;
+                }
+            }
+          }
+          if(e.equalsIgnoreCase("cardiologia")){
+
+            for(int i= 0; i< numPacients; i++){
+                if(llista[i] instanceof model.cardiologia){
+                    num++;
+                }
+            }
+          }
+            if(e.equalsIgnoreCase("traumatologia")){
+    
+                for(int i= 0; i< numPacients; i++){
+                    if(llista[i] instanceof model.traumatologia){
+                        num++;
+                    }
+                }
+            }
+            if(e.equalsIgnoreCase("altres")){
+    
+                for(int i= 0; i< numPacients; i++){
+                    if(llista[i] instanceof model.altres){
+                        num++;
+                    }
+                }
+            }
+       
+       return num;
+     }
+
+
+     public double GrauMesUrg(String e){
+          double max = 0.0;
+
+          if(e.equalsIgnoreCase("ginecologia")){
+            for(int i= 0; i< numPacients; i++){
+                if(llista[i].GrauUrgencia()> max){
+                    max = llista[i].GrauUrgencia();
+                }
+            }
+          }
+          if(e.equalsIgnoreCase("cardiologia")){
+
+            for(int i= 0; i< numPacients; i++){
+                if(llista[i].GrauUrgencia()> max){
+                    max = llista[i].GrauUrgencia();
+                    
+                }
+            }
+          }
+            if(e.equalsIgnoreCase("traumatologia")){
+    
+                for(int i= 0; i< numPacients; i++){
+                    if(llista[i].GrauUrgencia()> max){
+                        max = llista[i].GrauUrgencia();
+                    }
+                }
+            }
+            if(e.equalsIgnoreCase("altres")){
+    
+                for(int i= 0; i< numPacients; i++){
+                    if(llista[i].GrauUrgencia()> max){
+                        max = llista[i].GrauUrgencia();
+                    }
+                }
+            }
+       
+       return max;
+     }
+     public int QuantsPacientsAlergia(){
+        int n =0;
+        for(int i=0; i< numPacients; i++){
+            if(llista[i].isAlergia()){
+                n++;
+            }
+        }
+        return n;
+     }
 
 }
+

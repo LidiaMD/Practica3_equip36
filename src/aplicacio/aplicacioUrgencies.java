@@ -305,6 +305,7 @@ public class aplicacioUrgencies{
                     catch (Exception e) {
                         System.out.println("Error al llegir el fitxer: " + e.getMessage());
                     }
+                    System.out.println("Dades carregades correctament.");
                  
                  break;
 
@@ -314,16 +315,63 @@ public class aplicacioUrgencies{
                     break;
                 case 8:
                     //codi
+                    boolean correcte=false;
+                    String tipus="";
+                    System.out.println("Indica la espcecialitat:");
+                while(!correcte){
+                    try{
+                    tipus = teclat.nextLine();
+                    if((!tipus.equalsIgnoreCase("traumatologia"))&&(!tipus.equalsIgnoreCase("altres"))&&(!tipus.equalsIgnoreCase("ginecologia"))&&(!tipus.equalsIgnoreCase("cardiologia"))){
+                        throw new LlistaPacientsException("Introdueix una especialitat vàlida (ginecologia, cardiologia, traumatologia, altres)");
+                    }
+                    else{
+                        correcte = true;
+                    }
+                    }
+                    catch(LlistaPacientsException e){
+                        System.out.println(e.getMessage());
+                    }
+                    
+                }
+                    int n = llistaPac.QuantsPacientsEspecialitat(tipus);
+                    System.out.println("Hi ha "+ n+ " pacients de "+ tipus);
+                break;
+                    
                 case 9:
                     //codi
+                    boolean EscpeCorrecta=false;
+                    String t="";
+                    System.out.println("Indica la espcecialitat:");
+                while(!EscpeCorrecta){
+                    try{
+                    t = teclat.nextLine();
+                    if((!t.equalsIgnoreCase("traumatologia"))&&(!t.equalsIgnoreCase("altres"))&&(!t.equalsIgnoreCase("ginecologia"))&&(!t.equalsIgnoreCase("cardiologia"))){
+                        throw new LlistaPacientsException("Introdueix una especialitat vàlida (ginecologia, cardiologia, traumatologia, altres)");
+                    }
+                    else{
+                        EscpeCorrecta = true;
+                    }
+                    
+                    }
+                    catch(LlistaPacientsException e){
+                        System.out.println(e.getMessage());
+                    }            
+                
+                }
+                
+                 double resposta = llistaPac.GrauMesUrg(t);
+                 System.out.println("El grau més urgent de l'especialitat "+ t+ " és de "+resposta+".");
+                 break;
                 case 10:
                     //codi
+                    System.out.println("Hi ha "+ llistaPac.QuantsPacientsAlergia()+ " pacients amb al·lèrgies.");
                 case 11:
                     //codi
             }
             mostraMenu();
             numero=Integer.parseInt(teclat.nextLine());
         }
+        teclat.close();
        
     }
 

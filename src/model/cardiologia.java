@@ -32,7 +32,10 @@ public class cardiologia extends pacient {
 
     public double grauUrgencia(){
         //fer amb super
-        return (super.grauUrgencia()+((minuts/5) * 0.1));
+        return (super.GrauUrgencia()+((minuts/5) * 0.1));
+    }
+    public cardiologia copia(){
+        return(new cardiologia(getNom(), getEdat(),isAlergia(), minuts));
     }
 
 }

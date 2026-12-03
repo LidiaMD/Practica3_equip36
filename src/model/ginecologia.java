@@ -63,7 +63,7 @@ public String toString(){
 
 public double grauUrgencia(){
    
-    double urg=super.grauUrgencia();
+    double urg=super.GrauUrgencia();
     if(esPrimerFill){
       urg += 0.3;
     }
@@ -74,8 +74,10 @@ public double grauUrgencia(){
 
     return urg;
 }
+public ginecologia copia(){
+  return(new ginecologia(getNom(), getEdat(),isAlergia(), esPrimerFill, diabetesGestional));
 
-
+}
 
 
 
