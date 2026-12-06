@@ -1,9 +1,14 @@
 package llista;
 
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
+import model.*;
 
-import model.pacient;
-
-public class LlistaPacients{
+public class LlistaPacients implements Serializable{
     // Classe llista pacienta. Es defineix la llista on es guarden cadascun dels pacients.
     private pacient[] llista;
     private int numPacients;
@@ -154,6 +159,45 @@ public class LlistaPacients{
         }
         return pac;
      }
+
+     public int quantsDiabetisGestacional(){
+        int diab=0;
+        for(int i=0; i<numPacients; i++){
+            if(llista[i] instanceof ginecologia){
+                ginecologia gin = (ginecologia) llista[i];
+                 if (gin.EsDiabetisGestional()) {
+                    diab++;
+                 }
+            }
+        }
+        return diab;
+     }
+
+     public int cardioXmin(int min){
+        int minuts =0;
+        for (int i=0; i<numPacients; i++){
+            if(llista[i] instanceof cardiologia){
+                cardiologia cardio = (cardiologia) llista[i];
+                if(cardio.getMinuts() > min){
+                    minuts++;
+                }
+
+            }
+        }
+        return minuts;
+     }
+
+     public void guardarEnFitxer(String nomFitxer) throws IOException {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(nomFitxer))) {
+            oos.writeObject(this);
+        }
+    }
+
+    public static LlistaPacients carregarDeFitxer(String nomFitxer) throws IOException, ClassNotFoundException {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(nomFitxer))) {
+            return (LlistaPacients) ois.readObject();
+        }
+    }
 
 }
 

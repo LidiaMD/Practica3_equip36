@@ -1,7 +1,7 @@
 package model;
+import java.io.Serializable;
 
-
-public class pacient  {
+public class pacient implements Serializable {
 private String nom;
 private int edat;
 private boolean alergia;
