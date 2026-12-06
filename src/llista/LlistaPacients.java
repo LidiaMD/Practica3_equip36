@@ -142,10 +142,10 @@ public class LlistaPacients{
      public pacient pacMesUrgent(){
         double max=0.0;
         pacient pac;
-        int posicio;
+        int posicio=0;
         for(int i=0; i<numPacients; i++){
             if(llista[i].GrauUrgencia() > max){
-                pac=llista[i]
+                pac=llista[i];
                 posicio=i;
             }
         }
