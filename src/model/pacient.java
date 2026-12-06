@@ -64,5 +64,6 @@ public double incrementarUrgencia(double punts){
 public pacient copia(){
     return new pacient(this.nom, this.edat, this.alergia);
 }
+public void setGrauUrgencia(double grauUrgencia){}
 
 }

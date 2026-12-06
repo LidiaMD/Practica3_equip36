@@ -11,7 +11,7 @@ import java.io.*;
 public class aplicacioUrgencies{
     static Scanner teclat = new Scanner(System.in);
     public static void main(String[] args) {
-        
+
        LlistaPacients llistaPac = new LlistaPacients(30);
        String fitxerSala = "sala.ser";
 
@@ -263,18 +263,50 @@ public class aplicacioUrgencies{
                     break;
                 case 4:
                     pacient pacAtes = llistaPac.pacMesUrgent();
-                    if(pacAtes =! null){
-                        System.out.println("El pacient" + pacAtes + "ha sigut atès");
-                        BufferedWriter escriure = new BufferedWriter(new FileWriter("pacients_atesos.txt", true));
-                        escriure.write(pacAtes.toString());
-                        escriure.newLine();
-                        escriure.close();
+                    if (pacAtes != null) {
+                        System.out.println("El pacient " + pacAtes + " ha sigut atès");
+                        try (BufferedWriter escriptura = new BufferedWriter(new FileWriter("pacients_atesos.txt", true))) {
+                            escriptura.write(pacAtes.toString());
+                            escriptura.newLine();
+                        } 
+                        catch (IOException e) {
+                            System.out.println("Error en escriure al fitxer: " + e.getMessage());
+                        }
+                    } else {
+                        System.out.println("No hi ha cap pacient pendent d'atendre.");
                     }
-                    
-                    
                     break;
                 case 5: 
-                    //codi
+                    String fitxer = "sala_espera.ser";
+                    System.out.println("1. Guardar sala a " + fitxer);
+                    System.out.println("2. Carregar sala des de " + fitxer);
+                    int opcioSer = Integer.parseInt(teclat.nextLine());
+
+                     if (opcioSer == 1) {
+                        try {
+                            llistaPac.guardarSala(fitxer);
+                            System.out.println("Sala guardada correctament a " + fitxer);
+                        } 
+                        catch (IOException e) {
+                            System.out.println("Error d'E/S en guardar la sala: " + e.getMessage());
+                        }
+                    }  
+                    else if (opcioSer == 2) {
+                        try {
+                            llistaPac = LlistaPacients.carregarSala(fitxer);
+                            System.out.println("Sala carregada correctament des de " + fitxer);
+                        }  
+                        catch (IOException e) {
+                            System.out.println("Error d'E/S en carregar la sala: " + e.getMessage());
+                        } 
+                        catch (ClassNotFoundException e) {
+                            System.out.println("Error: no s'ha trobat la classe en deserialitzar: " + e.getMessage());
+                        }
+                    } 
+                    else {
+                        System.out.println("Opció no vàlida.");
+                    }
+                     break;
                 case 6:
                     //codi
                     try {
@@ -331,7 +363,7 @@ public class aplicacioUrgencies{
 
                     
                 case 7:
-                    llistaPac.getPacientsSala();
+                    System.out.println(llistaPac);
                     break;
                 case 8:
                     //codi

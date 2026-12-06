@@ -39,19 +39,17 @@ public class LlistaPacients implements Serializable{
         }
     }
 
-    public void getPacientsSala(){
-        //s'ha de fer com a mètode toString
-        if(numPacients==0){
-            System.out.println("No hi ha cap pacient a la sala d'espera.");
-        }
-        else {
-         for (int i=0; i<numPacients; i++){
-            System.out.println(llista[i]);
+    @Override
+    public String toString() {
+        if (numPacients == 0) {
+            return "No hi ha cap pacient a la sala";
         }
 
+        String text = "";
+        for (int i = 0; i < numPacients; i++) {
+            text += llista[i].toString() + "\n";
         }
-      
-        
+        return text;
     }
     /*3. Consultes 1, 2 i 3 a LlistaPacients : 1) 
     Quants pacients tinc d'una certa especialitat 
@@ -146,17 +144,22 @@ public class LlistaPacients implements Serializable{
 
      public pacient pacMesUrgent(){
         double max=0.0;
-        pacient pac;
+        pacient pac=null;
         int posicio=0;
         for(int i=0; i<numPacients; i++){
+            if(numPacients==0){
+                return null;
+            }
             if(llista[i].GrauUrgencia() > max){
                 pac=llista[i];
                 posicio=i;
             }
         }
-        for (int j= posicio; j<numPacients; j++){
+        for (int j= posicio; j<numPacients-1; j++){
             llista[j]=llista[j+1];
         }
+        llista[numPacients-1]=null;
+        numPacients--;
         return pac;
      }
 
@@ -194,6 +197,18 @@ public class LlistaPacients implements Serializable{
     }
 
     public static LlistaPacients carregarDeFitxer(String nomFitxer) throws IOException, ClassNotFoundException {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(nomFitxer))) {
+            return (LlistaPacients) ois.readObject();
+        }
+    }
+
+    public void guardarSala(String nomFitxer) throws IOException {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(nomFitxer))) {
+            oos.writeObject(this);
+        }
+    }
+
+    public static LlistaPacients carregarSala(String nomFitxer) throws IOException, ClassNotFoundException {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(nomFitxer))) {
             return (LlistaPacients) ois.readObject();
         }

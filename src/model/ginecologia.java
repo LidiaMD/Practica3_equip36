@@ -70,7 +70,7 @@ public double grauUrgencia(){
     if(EsDiabetisGestional()){
       urg += 0.5;
     }
-
+    setGrauUrgencia(urg);
 
     return urg;
 }

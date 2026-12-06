@@ -31,8 +31,9 @@ public class cardiologia extends pacient {
     }
 
     public double grauUrgencia(){
-        //fer amb super
-        return (super.GrauUrgencia()+((minuts/5) * 0.1));
+        double urg =super.GrauUrgencia()+((minuts/5) * 0.1);
+        setGrauUrgencia(urg);
+        return (urg);
     }
     public cardiologia copia(){
         return(new cardiologia(getNom(), getEdat(),isAlergia(), minuts));
