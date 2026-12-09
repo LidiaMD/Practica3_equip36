@@ -70,8 +70,8 @@ public double grauUrgencia(){
     if(EsDiabetisGestional()){
       urg += 0.5;
     }
-    
-     setGrauUrgencia(urg);
+    setGrauUrgencia(urg);
+
     return urg;
 }
 public ginecologia copia(){

@@ -1,9 +1,14 @@
 package llista;
 
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
+import model.*;
 
-import model.pacient;
-
-public class LlistaPacients{
+public class LlistaPacients implements Serializable{
     // Classe llista pacienta. Es defineix la llista on es guarden cadascun dels pacients.
     private pacient[] llista;
     private int numPacients;
@@ -34,21 +39,17 @@ public class LlistaPacients{
         }
     }
 
-    public String toString(){
-        
-        String text = "";
-        if(numPacients!=0){
-            
-         for (int i=0; i<numPacients; i++){
-            text = text + llista[i].toString() + "\n";
-         }
+    @Override
+    public String toString() {
+        if (numPacients == 0) {
+            return "No hi ha cap pacient a la sala";
         }
-        else{
-            text = "No hi ha pacients a la llista";
+
+        String text = "";
+        for (int i = 0; i < numPacients; i++) {
+            text += llista[i].toString() + "\n";
         }
         return text;
-      
-        
     }
     /*3. Consultes 1, 2 i 3 a LlistaPacients : 1) 
     Quants pacients tinc d'una certa especialitat 
@@ -144,13 +145,82 @@ public class LlistaPacients{
         return n;
      }
 
-     public int getNumPacients() {
-         return numPacients;
+     public pacient pacMesUrgent(){
+        double max=0.0;
+        pacient pac=null;
+        int posicio=0;
+        for(int i=0; i<numPacients; i++){
+            if(numPacients==0){
+                return null;
+            }
+            if(llista[i].GrauUrgencia() > max){
+                pac=llista[i];
+                posicio=i;
+            }
+        }
+        for (int j= posicio; j<numPacients-1; j++){
+            llista[j]=llista[j+1];
+        }
+        llista[numPacients-1]=null;
+        numPacients--;
+        return pac;
      }
 
-     
+     public int quantsDiabetisGestacional(){
+        int diab=0;
+        for(int i=0; i<numPacients; i++){
+            if(llista[i] instanceof ginecologia){
+                ginecologia gin = (ginecologia) llista[i];
+                 if (gin.EsDiabetisGestional()) {
+                    diab++;
+                 }
+            }
+        }
+        return diab;
+     }
 
-     
+     public int cardioXmin(int min){
+        int minuts =0;
+        for (int i=0; i<numPacients; i++){
+            if(llista[i] instanceof cardiologia){
+                cardiologia cardio = (cardiologia) llista[i];
+                if(cardio.getMinuts() > min){
+                    minuts++;
+                }
+
+            }
+        }
+        return minuts;
+     }
+
+     public void guardarEnFitxer(String nomFitxer) throws IOException {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(nomFitxer))) {
+            oos.writeObject(this);
+        }
+    }
+
+    public static LlistaPacients carregarDeFitxer(String nomFitxer) throws IOException, ClassNotFoundException {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(nomFitxer))) {
+            return (LlistaPacients) ois.readObject();
+        }
+    }
+
+    public void guardarSala(String nomFitxer) throws IOException {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(nomFitxer))) {
+            oos.writeObject(this);
+        }
+    }
+
+    public static LlistaPacients carregarSala(String nomFitxer) throws IOException, ClassNotFoundException {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(nomFitxer))) {
+            return (LlistaPacients) ois.readObject();
+        }
+    }
+
+    public int getNumPacients() {
+        return numPacients;
+    }
+    
 
 }
 

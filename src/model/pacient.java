@@ -1,7 +1,7 @@
 package model;
+import java.io.Serializable;
 
-
-public class pacient  {
+public class pacient implements Serializable {
 private String nom;
 private int edat;
 private boolean alergia;
@@ -64,6 +64,7 @@ public double incrementarUrgencia(double punts){
 public pacient copia(){
     return new pacient(this.nom, this.edat, this.alergia);
 }
+
 
 public void setGrauUrgencia(double grauUrgencia) {
     this.grauUrgencia = grauUrgencia;
