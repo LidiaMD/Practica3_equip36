@@ -21,7 +21,7 @@ public void setExplicacio(String explicacio) {
 
 @Override
 public String toString() {
-    return "altres [explicacio=" + explicacio + ", getExplicacio()=" + getExplicacio() + ", getNom()=" + getNom()
+    return "altres [explicacio=" + explicacio + ", getNom()=" + getNom()
             + ", getEdat()=" + getEdat() + ", isAlergia()=" + isAlergia() + "]";
 }
 

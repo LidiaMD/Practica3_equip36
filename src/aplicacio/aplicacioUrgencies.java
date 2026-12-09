@@ -1,6 +1,6 @@
 package aplicacio;
 
-import java.net.CacheRequest;
+
 import java.util.Scanner;
 
 import llista.LlistaPacients;
@@ -61,7 +61,7 @@ public class aplicacioUrgencies{
                     try{
                      edat=Integer.parseInt(teclat.nextLine());
 
-                    if(edat>120){
+                    if((edat>120)||(edat<0)){
                      throw new LlistaPacientsException("Introdueix una edat vàlida!");
                     }
                     EdatCorrecta = true;
@@ -85,7 +85,7 @@ public class aplicacioUrgencies{
                             alergiaBoolea = true;
                             AlergiaCorrecte = true;
                          }
-                         if(alergia.equalsIgnoreCase("false")){
+                         else if(alergia.equalsIgnoreCase("false")){
                             alergiaBoolea = false;
                             AlergiaCorrecte = true;
                          }
@@ -246,15 +246,17 @@ public class aplicacioUrgencies{
                     break;
 
                 case 3: 
-                    int grau;
+                    double grau;
                     System.out.println("Quin és el grau d'urgència que vols incrementar");
-                    grau=Integer.parseInt(teclat.nextLine());
+                    grau= Double.parseDouble(teclat.nextLine());
                     llistaPac.incrementarUrgencia(grau);
                     break;
                 case 4:
                     // codi
+                    break;
                 case 5: 
                     //codi
+                    break;
                 case 6:
                     //codi
                     try {
@@ -299,25 +301,33 @@ public class aplicacioUrgencies{
                         }
 
                         lector.close();
-                    } 
-                    
-                    
-                    catch (Exception e) {
+                        System.out.println("Dades carregades correctament.");
+                        }
+                         catch (Exception e) {
                         System.out.println("Error al llegir el fitxer: " + e.getMessage());
-                    }
-                    System.out.println("Dades carregades correctament.");
+                        }                 
+                     
+                    
+                    
+               
                  
                  break;
 
                     
                 case 7:
-                    llistaPac.getPacientsSala();
+                    System.out.println(llistaPac.toString());
                     break;
                 case 8:
                     //codi
                     boolean correcte=false;
                     String tipus="";
-                    System.out.println("Indica la espcecialitat:");
+                   
+
+                if(llistaPac.getNumPacients()==0){
+                 System.out.println("No hi ha cap pacient a la sala d'espera de moment.");
+                }else{
+
+                System.out.println("Indica la espcecialitat:");
                 while(!correcte){
                     try{
                     tipus = teclat.nextLine();
@@ -335,6 +345,8 @@ public class aplicacioUrgencies{
                 }
                     int n = llistaPac.QuantsPacientsEspecialitat(tipus);
                     System.out.println("Hi ha "+ n+ " pacients de "+ tipus);
+            }
+                
                 break;
                     
                 case 9:
@@ -369,7 +381,26 @@ public class aplicacioUrgencies{
                     //codi
             }
             mostraMenu();
+
+            boolean correct = false;
+            while(!correct){
+            try{
             numero=Integer.parseInt(teclat.nextLine());
+            if((numero>12)||(numero<0)){
+                throw new LlistaPacientsException("Les opcions van de 1 a 12");
+            
+            }
+            else{
+                correct = true;
+            }
+            }
+            catch(LlistaPacientsException e){
+                System.out.println(e.getMessage());
+            }
+            catch(NumberFormatException e){
+                System.out.println("Introdueix un numero valid de 1 a 12");
+            }
+             }
         }
         teclat.close();
        

@@ -6,14 +6,14 @@ private String nom;
 private int edat;
 private boolean alergia;
 private double grauUrgencia;
-private int codi;
+private static int codi = 1;
 
 public pacient(String nom, int edat, boolean alergia){
 //modificar constructor segons el tipus de malaltia
  this.nom = nom;
  this.edat = edat;
  this.alergia = alergia;
- codi = 1;
+ codi++;
 
  //codi
  
@@ -48,7 +48,7 @@ public void setAlergia(boolean alergia) {
 
 @Override
 public String toString() {
-    return "pacient [nom=" + nom + ", edat=" + edat + ", alergia=" + alergia + "]";
+    return ("pacient [nom=" + nom + ", edat=" + edat + ", alergia=" + alergia + "]");
 }
 
 public double GrauUrgencia(){
@@ -64,5 +64,11 @@ public double incrementarUrgencia(double punts){
 public pacient copia(){
     return new pacient(this.nom, this.edat, this.alergia);
 }
+
+public void setGrauUrgencia(double grauUrgencia) {
+    this.grauUrgencia = grauUrgencia;
+}
+
+
 
 }

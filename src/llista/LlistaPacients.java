@@ -34,17 +34,19 @@ public class LlistaPacients{
         }
     }
 
-    public void getPacientsSala(){
-        //s'ha de fer com a mètode toString
-        if(numPacients==0){
-            System.out.println("No hi ha cap pacient a la sala d'espera.");
-        }
-        else {
+    public String toString(){
+        
+        String text = "";
+        if(numPacients!=0){
+            
          for (int i=0; i<numPacients; i++){
-            System.out.println(llista[i]);
+            text = text + llista[i].toString() + "\n";
+         }
         }
-
+        else{
+            text = "No hi ha pacients a la llista";
         }
+        return text;
       
         
     }
@@ -62,7 +64,7 @@ public class LlistaPacients{
                 }
             }
           }
-          if(e.equalsIgnoreCase("cardiologia")){
+          else if(e.equalsIgnoreCase("cardiologia")){
 
             for(int i= 0; i< numPacients; i++){
                 if(llista[i] instanceof model.cardiologia){
@@ -70,7 +72,7 @@ public class LlistaPacients{
                 }
             }
           }
-            if(e.equalsIgnoreCase("traumatologia")){
+            else if(e.equalsIgnoreCase("traumatologia")){
     
                 for(int i= 0; i< numPacients; i++){
                     if(llista[i] instanceof model.traumatologia){
@@ -78,13 +80,16 @@ public class LlistaPacients{
                     }
                 }
             }
-            if(e.equalsIgnoreCase("altres")){
+            else if(e.equalsIgnoreCase("altres")){
     
                 for(int i= 0; i< numPacients; i++){
                     if(llista[i] instanceof model.altres){
                         num++;
                     }
                 }
+            }
+            else{
+                num = -1;
             }
        
        return num;
@@ -138,6 +143,14 @@ public class LlistaPacients{
         }
         return n;
      }
+
+     public int getNumPacients() {
+         return numPacients;
+     }
+
+     
+
+     
 
 }
 
