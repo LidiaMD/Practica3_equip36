@@ -3,7 +3,15 @@ package model;
 public class cardiologia extends pacient {
     
     private int minuts;
+    
 
+    /**
+     * Constructor de la classe Cardiologia
+     * @param nom
+     * @param edat
+     * @param alergia
+     * @param minuts
+     */
     public cardiologia(String nom, int edat, boolean alergia, int minuts){
       super(nom, edat, alergia);
       this.minuts = minuts;
@@ -11,7 +19,11 @@ public class cardiologia extends pacient {
       
 
     }
-
+    
+    /**
+     * Mètode toString de la classe Cardiologia
+     * @return String amb la informació del pacient
+     */
     @Override
     public String toString() {
         return (super.toString()+"Minuts: "+minuts);
@@ -19,20 +31,37 @@ public class cardiologia extends pacient {
 
 
 
-
+    /**
+     * Getter de minuts
+     * @return
+     */
     public int getMinuts() {
         return minuts;
     }
+    
 
+    /**
+     * Setter de minuts
+     * @param minuts
+     */
     public void setMinuts(int minuts) {
         this.minuts = minuts;
     }
+
+    /**
+     * Mètode grauUrgencia de la classe Cardiologia
+     * @return grau d'urgència del pacient
+     */
     @Override
     public double grauUrgencia(){
         double urg =super.grauUrgencia()+((minuts/5) * 0.1);
         setGrauUrgencia(urg);
         return (urg);
     }
+    /**
+     * Mètode copia de la classe Cardiologia
+     * @return copia de l'objecte Cardiologia
+     */
     public cardiologia copia(){
         return(new cardiologia(getNom(), getEdat(),isAlergia(), minuts));
     }

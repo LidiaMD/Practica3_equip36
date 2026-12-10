@@ -4,6 +4,14 @@ public class ginecologia extends pacient{
 private boolean esPrimerFill;
 private boolean diabetesGestional;
 
+/**
+ * Constructor de la classe Ginecologia
+ * @param nom
+ * @param edat
+ * @param alergia
+ * @param esPrimerFill
+ * @param diabetesGestional
+ */
 public ginecologia(String nom, int edat, boolean alergia,  boolean esPrimerFill, boolean diabetisGestional){
   
  super(nom, edat, alergia);
@@ -13,21 +21,39 @@ public ginecologia(String nom, int edat, boolean alergia,  boolean esPrimerFill,
  
 }
 
+/**
+ * Getter de esPrimerFill
+ * @return
+ */
 public boolean EsPrimerFill() {
     return esPrimerFill;
 }
 
+/**
+ * Setter de esPrimerFill
+ * @param esPrimerFill
+ */
 public void setEsPrimerFill(boolean esPrimerFill) {
     this.esPrimerFill = esPrimerFill;
 }
-
+/**
+ * Getter de diabetesGestional
+ * @return
+ */
 public boolean EsDiabetisGestional() {
     return diabetesGestional;
 }
-
+/**
+ * Setter de diabetesGestional
+ * @param diabetisGestional
+ */
 public void setDiabetisGestional(boolean diabetisGestional) {
     this.diabetesGestional = diabetisGestional;
 }
+
+/**
+ * Mètode toString de la classe Ginecologia
+ */
 public String toString(){
    String t2;
    String t3;
@@ -60,6 +86,10 @@ public String toString(){
    return (super.toString()+"Primer fill: "+t+" Diabetis gestional: "+t3+" Alergia: "+t2);
 
 }
+/**
+ * Mètode grauUrgencia de la classe Ginecologia
+ * @return grau d'urgència del pacient
+ */
 @Override
 public double grauUrgencia(){
    
@@ -74,6 +104,10 @@ public double grauUrgencia(){
 
     return urg;
 }
+/**
+ * Mètode copia de la classe Ginecologia
+ * @return copia de l'objecte Ginecologia
+ */
 public ginecologia copia(){
   return(new ginecologia(getNom(), getEdat(),isAlergia(), esPrimerFill, diabetesGestional));
 

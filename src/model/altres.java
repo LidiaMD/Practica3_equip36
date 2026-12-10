@@ -3,6 +3,14 @@ package model;
 public class altres extends pacient{
 private String explicacio;
 
+
+/**
+ * Constructor de la classe Altres
+ * @param nom
+ * @param edat
+ * @param alergia
+ * @param e
+ */
 public altres(String nom, int edat, boolean alergia, String e ){
  super(nom, edat, alergia);
 
@@ -11,19 +19,35 @@ public altres(String nom, int edat, boolean alergia, String e ){
 
 }
 
+/**
+ * Getter de l'explicació
+ * @return
+ */
 public String getExplicacio() {
     return explicacio;
 }
 
+
+/**
+ * Setter de l'explicació
+ * @param explicacio
+ */
 public void setExplicacio(String explicacio) {
     this.explicacio = explicacio;
 }
 
+/**
+ * Mètode toString de la classe Altres
+ */
 @Override
 public String toString() {
     return (super.toString()+"Explicació: "+explicacio);
 }
 
+/**
+ * Mètode copia de la classe Altres
+ * @return copia de l'objecte Altres
+ */
 public altres copia(){
   return(new altres(getNom(), getEdat(),isAlergia(), explicacio));
 }
