@@ -34,8 +34,8 @@ public class aplicacioUrgencies{
     while(!CaseCorrecte){
         try{
         numero=Integer.parseInt(teclat.nextLine());
-        if((numero> 13)||(numero<0)){
-            throw new LlistaPacientsException("Les opcions van de 0 a 13. Intenta-ho de nou:");
+        if((numero> 14)||(numero<1)){
+            throw new LlistaPacientsException("Les opcions van de 1 a 14. Intenta-ho de nou:");
         }
         else{
              CaseCorrecte = true;
@@ -240,7 +240,7 @@ public class aplicacioUrgencies{
                 
                    if(p != null){
                     try{
-                    llistaPac.afegirPacient(p.copia());
+                    llistaPac.afegirPacient(p);
                     }
                      catch(LlistaPacientsException e){
                     System.out.println(e.getMessage());
@@ -453,8 +453,8 @@ public class aplicacioUrgencies{
             while(!correct){
             try{
             numero=Integer.parseInt(teclat.nextLine());
-            if((numero>12)||(numero<0)){
-                throw new LlistaPacientsException("Les opcions van de 1 a 12");
+            if((numero>14)||(numero<1)){
+                throw new LlistaPacientsException("Les opcions van de 1 a 14");
             
             }
             else{
@@ -465,7 +465,7 @@ public class aplicacioUrgencies{
                 System.out.println(e.getMessage());
             }
             catch(NumberFormatException e){
-                System.out.println("Introdueix un numero valid de 1 a 12");
+                System.out.println("Introdueix un numero valid de 1 a 14");
             }
              }
         }
