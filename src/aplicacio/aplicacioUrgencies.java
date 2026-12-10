@@ -157,7 +157,7 @@ public class aplicacioUrgencies{
                             esPrimerFill = true;
                             PrimerFillCorrecte = true;
                          }
-                         if(Fill.equalsIgnoreCase("false")){
+                         else if(Fill.equalsIgnoreCase("false")){
                             esPrimerFill = false;
                             PrimerFillCorrecte = true;
                          }
@@ -213,12 +213,25 @@ public class aplicacioUrgencies{
    
                             
                             System.out.println("Quants minuts han passat des de l'inici de les simptomes?\n");
-                            int m= 0;
+                            boolean minutsCorrectes = false;
+                            int m = 0;
+                            while(!minutsCorrectes){
                             try{
                               m = Integer.parseInt(teclat.nextLine());
+                              if( m < 0){
+                                throw new LlistaPacientsException("Introdueix un numero vÀlid");
+                              }
+                              else{
+                                minutsCorrectes = true;
+                              }
+                              
                             }
                             catch(NumberFormatException e){
                                 System.out.println("Introdueix un numero valid.");
+                            }
+                            catch(LlistaPacientsException  e){
+                                e.getMessage();
+                            }
                             }
                             p = new cardiologia(nom, edat, alergiaBoolea, m);
                             break;
@@ -252,13 +265,32 @@ public class aplicacioUrgencies{
                     
                 case 2:
                     llistaPac.assignarGrauUrgencia();
+                    System.out.println("Graus d'urgència assignats.\n");
                 
                     break;
 
                 case 3: 
-                    double grau;
+                    double grau = 0.0;
                     System.out.println("Quin és el grau d'urgència que vols incrementar");
+                    boolean grauCorrecte = false;
+
+                    while(!grauCorrecte){
+                    try{
                     grau= Double.parseDouble(teclat.nextLine());
+                    if(grau < 0){
+                        throw new LlistaPacientsException("Introdueix un numero valid.");
+                    }
+                    else{
+                        grauCorrecte = true;
+                    }
+                    }
+                    catch(NumberFormatException e){
+                        System.out.println("Introdueix un numero valid.");
+                    }
+                    catch(LlistaPacientsException e){
+                        e.getMessage();
+                    }
+                    }
                     llistaPac.incrementarUrgencia(grau);
                     break;
                 case 4:
@@ -432,7 +464,7 @@ public class aplicacioUrgencies{
                     int min=0;
                     System.out.println("Amb quants minuts d'anterioritat vols mirar?");
                     min=Integer.parseInt(teclat.nextLine());
-                    System.out.println("Hi ha" +llistaPac.cardioXmin(min) + "pacients");
+                    System.out.println("Hi ha " +llistaPac.cardioXmin(min) + " pacients");
                     break;
                 case 12:
                     System.out.println("Hi ha " + llistaPac.quantsDiabetisGestacional());

@@ -49,7 +49,7 @@ public void setAlergia(boolean alergia) {
 }
 
 
-public double GrauUrgencia(){
+public double grauUrgencia(){
    //getter i setter 
     grauUrgencia=(edat/20.0);
     return grauUrgencia;
@@ -76,6 +76,10 @@ public pacient copia(){
 
 public void setGrauUrgencia(double grauUrgencia) {
     this.grauUrgencia = grauUrgencia;
+}
+
+public double getGrauUrgencia() {
+    return grauUrgencia;
 }
 
 

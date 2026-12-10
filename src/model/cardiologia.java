@@ -14,9 +14,7 @@ public class cardiologia extends pacient {
 
     @Override
     public String toString() {
-        return "cardiologia [minuts=" + minuts + ", getMinuts()=" + getMinuts() + ", getNom()=" + getNom()
-                + ", getEdat()=" + getEdat() + ", isAlergia()=" + isAlergia() + ", toString()=" + super.toString()
-                + "]";
+        return (super.toString()+"Minuts: "+minuts);
     }
 
 
@@ -29,9 +27,9 @@ public class cardiologia extends pacient {
     public void setMinuts(int minuts) {
         this.minuts = minuts;
     }
-
+    @Override
     public double grauUrgencia(){
-        double urg =super.GrauUrgencia()+((minuts/5) * 0.1);
+        double urg =super.grauUrgencia()+((minuts/5) * 0.1);
         setGrauUrgencia(urg);
         return (urg);
     }

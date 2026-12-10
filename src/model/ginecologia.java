@@ -57,13 +57,13 @@ public String toString(){
    }
    
 
-   return (super.toString()+"Primer fill: "+ t+ "Té diabetes gestional: "+t3+ "És alèrgic: "+ t2);
+   return (super.toString()+"Primer fill: "+t+" Diabetis gestional: "+t3+" Alergia: "+t2);
 
 }
-
+@Override
 public double grauUrgencia(){
    
-    double urg=super.GrauUrgencia();
+    double urg=super.grauUrgencia();
     if(esPrimerFill){
       urg += 0.3;
     }

@@ -29,7 +29,7 @@ public class LlistaPacients implements Serializable{
 
     public void assignarGrauUrgencia(){
         for(int i=0; i<numPacients; i++){
-           llista[i].GrauUrgencia();
+           llista[i].grauUrgencia();
         }
     }
     
@@ -102,34 +102,43 @@ public class LlistaPacients implements Serializable{
 
           if(e.equalsIgnoreCase("ginecologia")){
             for(int i= 0; i< numPacients; i++){
-                if(llista[i].GrauUrgencia()> max){
-                    max = llista[i].GrauUrgencia();
+                if(llista[i] instanceof model.ginecologia){
+                    if(llista[i].getGrauUrgencia()> max){
+                        max = llista[i].getGrauUrgencia();
+                    }
                 }
             }
           }
           if(e.equalsIgnoreCase("cardiologia")){
-
+           
             for(int i= 0; i< numPacients; i++){
-                if(llista[i].GrauUrgencia()> max){
-                    max = llista[i].GrauUrgencia();
-                    
+                if(llista[i] instanceof model.cardiologia){
+                    if(llista[i].getGrauUrgencia()> max){
+                        max = llista[i].getGrauUrgencia();
+                    }
                 }
             }
           }
             if(e.equalsIgnoreCase("traumatologia")){
     
                 for(int i= 0; i< numPacients; i++){
-                    if(llista[i].GrauUrgencia()> max){
-                        max = llista[i].GrauUrgencia();
+                    if(llista[i] instanceof model.traumatologia){
+                        if(llista[i].getGrauUrgencia()> max){
+                            max = llista[i].getGrauUrgencia();
+                        }
                     }
+                    
                 }
             }
             if(e.equalsIgnoreCase("altres")){
     
                 for(int i= 0; i< numPacients; i++){
-                    if(llista[i].GrauUrgencia()> max){
-                        max = llista[i].GrauUrgencia();
+                    if(llista[i] instanceof model.altres){
+                        if(llista[i].getGrauUrgencia()> max){
+                            max = llista[i].getGrauUrgencia();
+                        }
                     }
+                  
                 }
             }
        
@@ -153,7 +162,7 @@ public class LlistaPacients implements Serializable{
             if(numPacients==0){
                 return null;
             }
-            if(llista[i].GrauUrgencia() > max){
+            if(llista[i].grauUrgencia() > max){
                 pac=llista[i];
                 posicio=i;
             }
