@@ -12,11 +12,14 @@ public class aplicacioUrgencies{
     static Scanner teclat = new Scanner(System.in);
     public static void main(String[] args) {
 
+        /**
+         * Creació de la llista
+         */
        LlistaPacients llistaPac = new LlistaPacients(30);
        String fitxerSala = "sala.ser";
 
        try {
-            llistaPac = LlistaPacients.carregarDeFitxer(fitxerSala);
+            llistaPac = LlistaPacients.carregarSala(fitxerSala);
             System.out.println("Sala carregada correctament des de " + fitxerSala);
         } 
         catch (Exception e) { 
@@ -31,30 +34,37 @@ public class aplicacioUrgencies{
         boolean CaseCorrecte = false;
         
 
-    while(!CaseCorrecte){
-        try{
-        numero=Integer.parseInt(teclat.nextLine());
-        if((numero> 14)||(numero<1)){
-            throw new LlistaPacientsException("Les opcions van de 1 a 14. Intenta-ho de nou:");
-        }
-        else{
-             CaseCorrecte = true;
-        }
-       
-        }catch(NumberFormatException e){
-        System.out.println("Introdueix un nombre valid.\n");
-        }
-        catch (LlistaPacientsException e){
-            System.out.println(e.getMessage());
+        /**
+         * Si no hi ha cap error anterior permet començar a utilitzar el menú
+         */
+        while(!CaseCorrecte){
+            try{
+            numero=Integer.parseInt(teclat.nextLine());
+            if((numero> 13)||(numero<1)){
+                throw new LlistaPacientsException("Les opcions van de 1 a 13. Intenta-ho de nou:");
+            }
+            else{
+                CaseCorrecte = true;
+            }
+        
+            }catch(NumberFormatException e){
+            System.out.println("Introdueix un nombre valid.\n");
+            }
+            catch (LlistaPacientsException e){
+                System.out.println(e.getMessage());
+            }
+
         }
 
-    }
-
-
-
-        while (numero !=14){
+        /**
+         * Cadascun dels casos del menú
+         */
+        while (numero !=13){
             switch(numero){
                 case 1:
+                    /**
+                     * afegeix dades d'un pacient a la llista
+                     */
                     String nom = "";
                     int edat=0;
                     String alergia= "";
@@ -264,12 +274,18 @@ public class aplicacioUrgencies{
                 
                     
                 case 2:
+                    /**
+                     * Assigna el grau d'urgència corresponent a cada pacient
+                     */
                     llistaPac.assignarGrauUrgencia();
                     System.out.println("Graus d'urgència assignats.\n");
                 
                     break;
 
                 case 3: 
+                   /**
+                    * Incrementa el grau d'urgència de tots els pacients
+                    */
                     double grau = 0.0;
                     System.out.println("Quin és el grau d'urgència que vols incrementar");
                     boolean grauCorrecte = false;
@@ -294,6 +310,9 @@ public class aplicacioUrgencies{
                     llistaPac.incrementarUrgencia(grau);
                     break;
                 case 4:
+                    /**
+                     * Aten el pacient més urgent
+                     */
                     pacient pacAtes = llistaPac.pacMesUrgent();
                     if (pacAtes != null) {
                         System.out.println("El pacient " + pacAtes + " ha sigut atès");
@@ -309,6 +328,9 @@ public class aplicacioUrgencies{
                     }
                     break;
                 case 5: 
+                    /**
+                     * Guarda sala en document
+                     */
                     String fitxer = "sala_espera.ser";
                     System.out.println("1. Guardar sala a " + fitxer);
                     System.out.println("2. Carregar sala des de " + fitxer);
@@ -340,7 +362,9 @@ public class aplicacioUrgencies{
                     }
                      break;
                 case 6:
-                    //codi
+                    /**
+                     * Carregar dades des de fitxer
+                     */
                     try {
                        java.io.File arxiu = new java.io.File("Exemple.csv");
                         Scanner lector = new Scanner(arxiu);
@@ -360,7 +384,7 @@ public class aplicacioUrgencies{
                             String zonaPacient;
                             String explicacioPacient;
 
-                //(String nom, int edat, boolean alergia,  boolean esPrimerFill, boolean diabetisGestional)
+                            //(String nom, int edat, boolean alergia,  boolean esPrimerFill, boolean diabetisGestional)
                             if(tipusEspecialitat.equalsIgnoreCase("ginecologia")){
                                 primerFillPacient = Boolean.parseBoolean(dades[4]);
                                 diabetisPacient = Boolean.parseBoolean(dades[5]);
@@ -379,7 +403,6 @@ public class aplicacioUrgencies{
                                 explicacioPacient = dades[4];
                                 llistaPac.afegirPacient(new altres(nomPacient, edatPacient, alergiaPacient, explicacioPacient));
                             }
-                       
                         }
 
                         lector.close();
@@ -389,94 +412,94 @@ public class aplicacioUrgencies{
                         System.out.println("Error al llegir el fitxer: " + e.getMessage());
                         }                 
                      
-                    
-                    
-               
-                 
-                 break;
+                    break;
 
                     
                 case 7:
+                    /**
+                     * Imprimeix la llista de pacients
+                     */
                     System.out.println(llistaPac);
                     break;
                 case 8:
-                    //codi
+                    /**
+                     * Busca nombre de pacients d'una especialitat
+                     */
                     boolean correcte=false;
                     String tipus="";
                    
 
-                if(llistaPac.getNumPacients()==0){
-                 System.out.println("No hi ha cap pacient a la sala d'espera de moment.");
-                }else{
+                    if(llistaPac.getNumPacients()==0){
+                    System.out.println("No hi ha cap pacient a la sala d'espera de moment.");
+                    }else{
 
-                System.out.println("Indica la espcecialitat:");
-                while(!correcte){
-                    try{
-                    tipus = teclat.nextLine();
-                    if((!tipus.equalsIgnoreCase("traumatologia"))&&(!tipus.equalsIgnoreCase("altres"))&&(!tipus.equalsIgnoreCase("ginecologia"))&&(!tipus.equalsIgnoreCase("cardiologia"))){
-                        throw new LlistaPacientsException("Introdueix una especialitat vàlida (ginecologia, cardiologia, traumatologia, altres)");
+                    System.out.println("Indica la espcecialitat:");
+                    while(!correcte){
+                        try{
+                        tipus = teclat.nextLine();
+                        if((!tipus.equalsIgnoreCase("traumatologia"))&&(!tipus.equalsIgnoreCase("altres"))&&(!tipus.equalsIgnoreCase("ginecologia"))&&(!tipus.equalsIgnoreCase("cardiologia"))){
+                            throw new LlistaPacientsException("Introdueix una especialitat vàlida (ginecologia, cardiologia, traumatologia, altres)");
+                        }
+                        else{
+                            correcte = true;
+                        }
+                        }
+                        catch(LlistaPacientsException e){
+                            System.out.println(e.getMessage());
+                        }
+                        
                     }
-                    else{
-                        correcte = true;
-                    }
-                    }
-                    catch(LlistaPacientsException e){
-                        System.out.println(e.getMessage());
-                    }
-                    
-                }
-                    int n = llistaPac.QuantsPacientsEspecialitat(tipus);
-                    System.out.println("Hi ha "+ n+ " pacients de "+ tipus);
-            }
+                        int n = llistaPac.QuantsPacientsEspecialitat(tipus);
+                        System.out.println("Hi ha "+ n+ " pacients de "+ tipus);
+                     }
                 
-                break;
+                    break;
                     
                 case 9:
-                    //codi
+                    
                     boolean EscpeCorrecta=false;
                     String t="";
                     System.out.println("Indica l'espcecialitat:");
-                while(!EscpeCorrecta){
-                    try{
-                    t = teclat.nextLine();
-                    if((!t.equalsIgnoreCase("traumatologia"))&&(!t.equalsIgnoreCase("altres"))&&(!t.equalsIgnoreCase("ginecologia"))&&(!t.equalsIgnoreCase("cardiologia"))){
-                        throw new LlistaPacientsException("Introdueix una especialitat vàlida (ginecologia, cardiologia, traumatologia, altres)");
+                    while(!EscpeCorrecta){
+                        try{
+                            t = teclat.nextLine();
+                            if((!t.equalsIgnoreCase("traumatologia"))&&(!t.equalsIgnoreCase("altres"))&&(!t.equalsIgnoreCase("ginecologia"))&&(!t.equalsIgnoreCase("cardiologia"))){
+                                throw new LlistaPacientsException("Introdueix una especialitat vàlida (ginecologia, cardiologia, traumatologia, altres)");
+                            }
+                            else{
+                                EscpeCorrecta = true;
+                            }
+                            }
+                            catch(LlistaPacientsException e){
+                                System.out.println(e.getMessage());
+                        }            
                     }
-                    else{
-                        EscpeCorrecta = true;
-                    }
-                    
-                    }
-                    catch(LlistaPacientsException e){
-                        System.out.println(e.getMessage());
-                    }            
-                
-                }
-                
-                 double resposta = llistaPac.GrauMesUrg(t);
-                 System.out.println("El grau més urgent de l'especialitat "+ t+ " és de "+resposta+".");
-                 break;
+                    /**
+                     * grau més urgent d'especialitat
+                     */
+                    double resposta = llistaPac.GrauMesUrg(t);
+                    System.out.println("El grau més urgent de l'especialitat "+ t+ " és de "+resposta+".");
+                    break;
                 case 10:
-                    //codi
+                    /**
+                     * nombre de pacients amb al·lèrgia
+                     */
                     System.out.println("Hi ha "+ llistaPac.QuantsPacientsAlergia()+ " pacients amb al·lèrgies.");
                     break;
                 case 11:
+                    /**
+                     * minuts posteriors inici de símptomes
+                     */
                     int min=0;
                     System.out.println("Amb quants minuts d'anterioritat vols mirar?");
                     min=Integer.parseInt(teclat.nextLine());
                     System.out.println("Hi ha " +llistaPac.cardioXmin(min) + " pacients");
                     break;
                 case 12:
+                    /**
+                     * nombre pacients amb diabetis gestacional
+                     */
                     System.out.println("Hi ha " + llistaPac.quantsDiabetisGestacional());
-                    break;
-                case 13:
-                    try {
-                        llistaPac.guardarEnFitxer(fitxerSala);
-                         System.out.println("Sala guardada correctament a " + fitxerSala);
-                    } 
-                    catch (IOException e) {
-                        System.out.println("Error en guardar la sala: " + e.getMessage());
-                     }
                     break;
             }
             mostraMenu();
@@ -485,8 +508,8 @@ public class aplicacioUrgencies{
             while(!correct){
             try{
             numero=Integer.parseInt(teclat.nextLine());
-            if((numero>14)||(numero<1)){
-                throw new LlistaPacientsException("Les opcions van de 1 a 14");
+            if((numero>13)||(numero<1)){
+                throw new LlistaPacientsException("Les opcions van de 1 a 13");
             
             }
             else{
@@ -497,7 +520,7 @@ public class aplicacioUrgencies{
                 System.out.println(e.getMessage());
             }
             catch(NumberFormatException e){
-                System.out.println("Introdueix un numero valid de 1 a 14");
+                System.out.println("Introdueix un numero valid de 1 a 13");
             }
              }
         }
@@ -505,7 +528,9 @@ public class aplicacioUrgencies{
        
     }
 
-
+    /**
+     * Mètode per mostrar el menú
+     */
   public static void mostraMenu(){
     System.out.println("Què vols fer?\n" +
         "1. Afegir dades d'un pacient\n" +
@@ -520,8 +545,7 @@ public class aplicacioUrgencies{
         "10. Quants pacients hi ha amb al·lèrgies?\n" +
         "11. Quants pacients de cardio hi ha amb més de x min després inici de símptomes?\n" +
         "12. Quantes dones amb diabetis gestacional hi ha? \n"+
-        "13. Guardar sala en fitxer  serialitzat\n" +
-        "14. Sortir");
+        "13. Sortir");
 }
 
 }
