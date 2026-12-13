@@ -63,7 +63,10 @@ public class cardiologia extends pacient {
      * @return copia de l'objecte Cardiologia
      */
     public cardiologia copia(){
-        return(new cardiologia(getNom(), getEdat(),isAlergia(), minuts));
+        cardiologia c = new cardiologia(getNom(), getEdat(),isAlergia(), minuts);
+        c.setCodi(this.getCodi());
+        c.setGrauUrgencia(this.getGrauUrgencia());
+        return c;
     }
 
 }
