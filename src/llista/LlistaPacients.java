@@ -200,7 +200,7 @@ public class LlistaPacients implements Serializable{
             if(numPacients==0){
                 return null;
             }
-            if(llista[i].grauUrgencia() > max){
+            if(llista[i].getGrauUrgencia() > max){
                 max = llista[i].getGrauUrgencia();
                 pac=llista[i];
                 posicio=i;
