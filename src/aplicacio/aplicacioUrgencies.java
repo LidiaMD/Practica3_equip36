@@ -8,7 +8,6 @@ import llista.LlistaPacientsException;
 import model.*;
 import java.io.*;
 
-
 public class aplicacioUrgencies{
     static Scanner teclat = new Scanner(System.in);
     public static void main(String[] args) {
@@ -54,7 +53,6 @@ public class aplicacioUrgencies{
             catch (LlistaPacientsException e){
                 System.out.println(e.getMessage());
             }
-
         }
 
         /**
@@ -577,6 +575,6 @@ public class aplicacioUrgencies{
         "11. Quants pacients de cardio hi ha amb més de x min després inici de símptomes?\n" +
         "12. Quantes dones amb diabetis gestacional hi ha? \n"+
         "13. Sortir");
-}
+    }
 
 }
