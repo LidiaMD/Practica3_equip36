@@ -291,21 +291,21 @@ public class aplicacioUrgencies{
                     boolean grauCorrecte = false;
 
                     while(!grauCorrecte){
-                    try{
-                    grau= Double.parseDouble(teclat.nextLine());
-                    if(grau < 0){
-                        throw new LlistaPacientsException("Introdueix un numero valid.");
-                    }
-                    else{
-                        grauCorrecte = true;
-                    }
-                    }
-                    catch(NumberFormatException e){
-                        System.out.println("Introdueix un numero valid.");
-                    }
-                    catch(LlistaPacientsException e){
-                        e.getMessage();
-                    }
+                        try{
+                            grau= Double.parseDouble(teclat.nextLine());
+                            if(grau < 0){
+                                throw new LlistaPacientsException("Introdueix un numero valid.");
+                            }
+                            else{
+                                grauCorrecte = true;
+                            }
+                        }
+                        catch(NumberFormatException e){
+                            System.out.println("Introdueix un numero valid.");
+                        }
+                        catch(LlistaPacientsException e){
+                            e.getMessage();
+                        }
                     }
                     llistaPac.incrementarUrgencia(grau);
                     break;
@@ -332,10 +332,25 @@ public class aplicacioUrgencies{
                      * Guarda sala en document
                      */
                     String fitxer = "sala_espera.ser";
+                    boolean corr=false;
+                    int opcioSer=0;
                     System.out.println("1. Guardar sala a " + fitxer);
                     System.out.println("2. Carregar sala des de " + fitxer);
-                    int opcioSer = Integer.parseInt(teclat.nextLine());
-
+                    while(!corr){
+                        try{
+                            opcioSer = Integer.parseInt(teclat.nextLine());
+                            if(opcioSer<=0 || opcioSer>2){
+                                throw new LlistaPacientsException("Introdueix un nombre vàlid");
+                            }
+                            else{corr=true;}
+                        }
+                        catch(NumberFormatException e){
+                            System.out.println("Introdueix un numero valid.");
+                        }
+                        catch(LlistaPacientsException e){
+                            e.getMessage();
+                        }
+                    }
                      if (opcioSer == 1) {
                         try {
                             llistaPac.guardarSala(fitxer);
@@ -491,8 +506,23 @@ public class aplicacioUrgencies{
                      * minuts posteriors inici de símptomes
                      */
                     int min=0;
+                    boolean correct11=false;
                     System.out.println("Amb quants minuts d'anterioritat vols mirar?");
-                    min=Integer.parseInt(teclat.nextLine());
+                    while(!correct11){
+                         try{
+                            min = Integer.parseInt(teclat.nextLine());
+                            if(min<=0){
+                                throw new LlistaPacientsException("Introdueix un nombre vàlid");
+                            }
+                            else{correct11=true;}
+                        }
+                        catch(NumberFormatException e){
+                            System.out.println("Introdueix un numero valid.");
+                        }
+                        catch(LlistaPacientsException e){
+                            e.getMessage();
+                        }
+                    }
                     System.out.println("Hi ha " +llistaPac.cardioXmin(min) + " pacients");
                     break;
                 case 12:
