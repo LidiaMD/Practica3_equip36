@@ -109,7 +109,10 @@ public double grauUrgencia(){
  * @return copia de l'objecte Ginecologia
  */
 public ginecologia copia(){
-  return(new ginecologia(getNom(), getEdat(),isAlergia(), esPrimerFill, diabetesGestional));
+  ginecologia g = new ginecologia(getNom(), getEdat(),isAlergia(), esPrimerFill, diabetesGestional);
+  g.setCodi(this.getCodi());
+  g.setGrauUrgencia(this.getGrauUrgencia());
+  return g;
 
 }
 

@@ -49,7 +49,11 @@ public String toString() {
  * @return copia de l'objecte Altres
  */
 public altres copia(){
-  return(new altres(getNom(), getEdat(),isAlergia(), explicacio));
+  altres a = new altres(getNom(), getEdat(),isAlergia(), explicacio);
+  a.setCodi(this.getCodi());
+  a.setGrauUrgencia(this.getGrauUrgencia());
+  return a;
+  
 }
 
 

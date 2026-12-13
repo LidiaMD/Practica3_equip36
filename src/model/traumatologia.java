@@ -46,7 +46,11 @@ public String toString() {
  * @return
  */
 public traumatologia copia(){
-  return(new traumatologia(getNom(), getEdat(),isAlergia(), zonaLesio));
+  traumatologia t = new traumatologia(getNom(), getEdat(),isAlergia(), zonaLesio);
+  t.setCodi(this.getCodi());
+  t.setGrauUrgencia(this.getGrauUrgencia());
+  return t;
+ 
 
 }
    

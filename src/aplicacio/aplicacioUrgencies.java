@@ -201,7 +201,7 @@ public class aplicacioUrgencies{
                             diabetisGestional = true;
                             DiabetisCorrecte = true;
                          }
-                         if(diabetis.equalsIgnoreCase("false")){
+                         else if(diabetis.equalsIgnoreCase("false")){
                             diabetisGestional = false;
                             DiabetisCorrecte = true;
                          }
