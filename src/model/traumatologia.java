@@ -1,5 +1,9 @@
 package model;
 
+
+/**
+ * Pacient de traumatologia. Guarda la zona del cos lesionada.
+ */
 public class traumatologia extends pacient{
 private String zonaLesio;
 

@@ -1,5 +1,9 @@
 package model;
 
+
+/**
+ * Pacient d'altres especialitats. Guarda una breu explicació del cas.
+ */
 public class altres extends pacient{
 private String explicacio;
 

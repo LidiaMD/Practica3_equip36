@@ -8,6 +8,7 @@ import llista.LlistaPacientsException;
 import model.*;
 import java.io.*;
 
+
 public class aplicacioUrgencies{
     static Scanner teclat = new Scanner(System.in);
     public static void main(String[] args) {

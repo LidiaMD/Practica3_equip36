@@ -1,6 +1,10 @@
 package model;
 import java.io.Serializable;
 
+
+/**
+ * Classe base que representa un pacient d'urgències, amb les seves dades comunes, codi i grau d'urgència.
+ */
 public class pacient implements Serializable {
 private String nom;
 private int edat;

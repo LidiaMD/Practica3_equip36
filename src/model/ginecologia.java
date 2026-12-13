@@ -1,5 +1,10 @@
 package model;
 
+
+
+/**
+ * Pacient de ginecologia. Té en compte si és el primer fill i si té diabetis gestacional.
+ */
 public class ginecologia extends pacient{
 private boolean esPrimerFill;
 private boolean diabetesGestional;

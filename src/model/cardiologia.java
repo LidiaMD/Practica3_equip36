@@ -1,5 +1,9 @@
 package model;
 
+
+/**
+ * Pacient de cardiologia. Té en compte els minuts passats des de l'inici dels símptomes.
+ */
 public class cardiologia extends pacient {
     
     private int minuts;
