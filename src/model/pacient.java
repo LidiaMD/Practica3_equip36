@@ -10,7 +10,7 @@ private String nom;
 private int edat;
 private boolean alergia;
 private double grauUrgencia;
-private static int comptador = 1;
+protected  static int comptador = 1;
 private int codi;
  
 

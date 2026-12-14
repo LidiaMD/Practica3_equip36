@@ -69,6 +69,7 @@ public class cardiologia extends pacient {
     public cardiologia copia(){
         cardiologia c = new cardiologia(getNom(), getEdat(),isAlergia(), minuts);
         c.setCodi(this.getCodi());
+        comptador--;
         c.setGrauUrgencia(this.getGrauUrgencia());
         return c;
     }

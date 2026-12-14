@@ -116,6 +116,7 @@ public double grauUrgencia(){
 public ginecologia copia(){
   ginecologia g = new ginecologia(getNom(), getEdat(),isAlergia(), esPrimerFill, diabetesGestional);
   g.setCodi(this.getCodi());
+  comptador--;
   g.setGrauUrgencia(this.getGrauUrgencia());
   return g;
 
