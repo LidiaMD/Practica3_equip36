@@ -55,6 +55,7 @@ public String toString() {
 public altres copia(){
   altres a = new altres(getNom(), getEdat(),isAlergia(), explicacio);
   a.setCodi(this.getCodi());
+  comptador--;
   a.setGrauUrgencia(this.getGrauUrgencia());
   return a;
   

@@ -52,6 +52,7 @@ public String toString() {
 public traumatologia copia(){
   traumatologia t = new traumatologia(getNom(), getEdat(),isAlergia(), zonaLesio);
   t.setCodi(this.getCodi());
+  comptador--;
   t.setGrauUrgencia(this.getGrauUrgencia());
   return t;
  
