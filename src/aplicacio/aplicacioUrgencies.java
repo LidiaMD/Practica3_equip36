@@ -276,37 +276,51 @@ public class aplicacioUrgencies{
                     /**
                      * Assigna el grau d'urgència corresponent a cada pacient
                      */
-                    llistaPac.assignarGrauUrgencia();
-                    System.out.println("Graus d'urgència assignats.\n");
-                
+                    if(llistaPac.getNumPacients()==0){
+                        System.out.println("No hi ha cap pacient a la sala");
+                    }
+                    else{
+                        llistaPac.assignarGrauUrgencia();
+                        System.out.println("Graus d'urgència assignats.\n");
+                    }
                     break;
 
                 case 3: 
                    /**
                     * Incrementa el grau d'urgència de tots els pacients
                     */
-                    double grau = 0.0;
-                    System.out.println("Quin és el grau d'urgència que vols incrementar");
-                    boolean grauCorrecte = false;
+                   if(llistaPac.getNumPacients()==0){
+                        System.out.println("No hi ha cap pacient a la sala");
+                    }
+                    else{
+                        double grau = 0.0;
+                        System.out.println("Quin és el grau d'urgència que vols incrementar");
+                        boolean grauCorrecte = false;
 
-                    while(!grauCorrecte){
-                        try{
-                            grau= Double.parseDouble(teclat.nextLine());
-                            if(grau < 0){
-                                throw new LlistaPacientsException("Introdueix un numero valid.");
+                        while(!grauCorrecte){
+                            try{
+                                grau= Double.parseDouble(teclat.nextLine());
+                                if(grau < 0){
+                                    throw new LlistaPacientsException("Introdueix un numero valid.");
+                                }
+                                else{
+                                    grauCorrecte = true;
+                                }
                             }
-                            else{
-                                grauCorrecte = true;
+                            catch(NumberFormatException e){
+                                System.out.println("Introdueix un numero valid.");
+                            }
+                            catch(LlistaPacientsException e){
+                                e.getMessage();
                             }
                         }
-                        catch(NumberFormatException e){
-                            System.out.println("Introdueix un numero valid.");
+                        if(llistaPac.getNumPacients()==0){
+                            System.out.println("No hi ha cap pacient a la sala");
                         }
-                        catch(LlistaPacientsException e){
-                            e.getMessage();
+                        else{
+                            llistaPac.incrementarUrgencia(grau);
                         }
                     }
-                    llistaPac.incrementarUrgencia(grau);
                     break;
                 case 4:
                     /**
@@ -433,7 +447,12 @@ public class aplicacioUrgencies{
                     /**
                      * Imprimeix la llista de pacients
                      */
+                    if(llistaPac.getNumPacients()==0){
+                        System.out.println("No hi ha cap pacient a la sala");
+                    }
+                    else{
                     System.out.println(llistaPac);
+                    }
                     break;
                 case 8:
                     /**
@@ -473,62 +492,82 @@ public class aplicacioUrgencies{
                     
                     boolean EscpeCorrecta=false;
                     String t="";
-                    System.out.println("Indica l'espcecialitat:");
-                    while(!EscpeCorrecta){
-                        try{
-                            t = teclat.nextLine();
-                            if((!t.equalsIgnoreCase("traumatologia"))&&(!t.equalsIgnoreCase("altres"))&&(!t.equalsIgnoreCase("ginecologia"))&&(!t.equalsIgnoreCase("cardiologia"))){
-                                throw new LlistaPacientsException("Introdueix una especialitat vàlida (ginecologia, cardiologia, traumatologia, altres)");
-                            }
-                            else{
-                                EscpeCorrecta = true;
-                            }
-                            }
-                            catch(LlistaPacientsException e){
-                                System.out.println(e.getMessage());
-                        }            
+                    if(llistaPac.getNumPacients()==0){
+                        System.out.println("No hi ha cap pacient a la sala");
                     }
-                    /**
-                     * grau més urgent d'especialitat
-                     */
-                    double resposta = llistaPac.GrauMesUrg(t);
-                    System.out.println("El grau més urgent de l'especialitat "+ t+ " és de "+resposta+".");
+                    else{
+                        System.out.println("Indica l'espcecialitat:");
+                        while(!EscpeCorrecta){
+                            try{
+                                t = teclat.nextLine();
+                                if((!t.equalsIgnoreCase("traumatologia"))&&(!t.equalsIgnoreCase("altres"))&&(!t.equalsIgnoreCase("ginecologia"))&&(!t.equalsIgnoreCase("cardiologia"))){
+                                    throw new LlistaPacientsException("Introdueix una especialitat vàlida (ginecologia, cardiologia, traumatologia, altres)");
+                                }
+                                else{
+                                    EscpeCorrecta = true;
+                                }
+                                }
+                                catch(LlistaPacientsException e){
+                                    System.out.println(e.getMessage());
+                            }            
+                        }
+                        /**
+                         * grau més urgent d'especialitat
+                         */
+                        double resposta = llistaPac.GrauMesUrg(t);
+                        System.out.println("El grau més urgent de l'especialitat "+ t+ " és de "+resposta+".");
+                    }
                     break;
                 case 10:
                     /**
                      * nombre de pacients amb al·lèrgia
                      */
-                    System.out.println("Hi ha "+ llistaPac.QuantsPacientsAlergia()+ " pacients amb al·lèrgies.");
+                    if(llistaPac.getNumPacients()==0){
+                        System.out.println("No hi ha cap pacient a la sala");
+                    }
+                    else{
+                        System.out.println("Hi ha "+ llistaPac.QuantsPacientsAlergia()+ " pacients amb al·lèrgies.");
+                    }
                     break;
                 case 11:
                     /**
                      * minuts posteriors inici de símptomes
                      */
-                    int min=0;
-                    boolean correct11=false;
-                    System.out.println("Amb quants minuts d'anterioritat vols mirar?");
-                    while(!correct11){
-                         try{
-                            min = Integer.parseInt(teclat.nextLine());
-                            if(min<=0){
-                                throw new LlistaPacientsException("Introdueix un nombre vàlid");
-                            }
-                            else{correct11=true;}
-                        }
-                        catch(NumberFormatException e){
-                            System.out.println("Introdueix un numero valid.");
-                        }
-                        catch(LlistaPacientsException e){
-                            e.getMessage();
-                        }
+                    if(llistaPac.getNumPacients()==0){
+                        System.out.println("No hi ha cap pacient a la sala");
                     }
-                    System.out.println("Hi ha " +llistaPac.cardioXmin(min) + " pacients");
+                    else{
+                        int min=0;
+                        boolean correct11=false;
+                        System.out.println("Amb quants minuts d'anterioritat vols mirar?");
+                        while(!correct11){
+                            try{
+                                min = Integer.parseInt(teclat.nextLine());
+                                if(min<=0){
+                                    throw new LlistaPacientsException("Introdueix un nombre vàlid");
+                                }
+                                else{correct11=true;}
+                            }
+                            catch(NumberFormatException e){
+                                System.out.println("Introdueix un numero valid.");
+                            }
+                            catch(LlistaPacientsException e){
+                                e.getMessage();
+                            }
+                        }
+                        System.out.println("Hi ha " +llistaPac.cardioXmin(min) + " pacients");
+                    }
                     break;
                 case 12:
                     /**
                      * nombre pacients amb diabetis gestacional
                      */
-                    System.out.println("Hi ha " + llistaPac.quantsDiabetisGestacional());
+                    if(llistaPac.getNumPacients()==0){
+                        System.out.println("No hi ha cap pacient a la sala");
+                    }
+                    else{
+                        System.out.println("Hi ha " + llistaPac.quantsDiabetisGestacional());
+                    }
                     break;
             }
             mostraMenu();
