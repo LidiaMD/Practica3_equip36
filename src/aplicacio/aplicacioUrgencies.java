@@ -16,7 +16,7 @@ public class aplicacioUrgencies{
          * Creació de la llista
          */
        LlistaPacients llistaPac = new LlistaPacients(30);
-       String fitxerSala = "sala.ser";
+       String fitxerSala = "sala_espera.ser";
 
        try {
             llistaPac = LlistaPacients.carregarSala(fitxerSala);
@@ -239,7 +239,7 @@ public class aplicacioUrgencies{
                                 System.out.println("Introdueix un numero valid.");
                             }
                             catch(LlistaPacientsException  e){
-                                e.getMessage();
+                                System.out.println(e.getMessage());
                             }
                             }
                             p = new cardiologia(nom, edat, alergiaBoolea, m);
@@ -311,7 +311,7 @@ public class aplicacioUrgencies{
                                 System.out.println("Introdueix un numero valid.");
                             }
                             catch(LlistaPacientsException e){
-                                e.getMessage();
+                                System.out.println(e.getMessage());
                             }
                         }
                         if(llistaPac.getNumPacients()==0){
@@ -361,7 +361,7 @@ public class aplicacioUrgencies{
                             System.out.println("Introdueix un numero valid.");
                         }
                         catch(LlistaPacientsException e){
-                            e.getMessage();
+                            System.out.println(e.getMessage());
                         }
                     }
                      if (opcioSer == 1) {
@@ -552,7 +552,7 @@ public class aplicacioUrgencies{
                                 System.out.println("Introdueix un numero valid.");
                             }
                             catch(LlistaPacientsException e){
-                                e.getMessage();
+                                System.out.println(e.getMessage());
                             }
                         }
                         System.out.println("Hi ha " +llistaPac.cardioXmin(min) + " pacients");
