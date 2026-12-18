@@ -33,7 +33,7 @@ public pacient(String nom, int edat, boolean alergia){
 }
 /**
  * Getter de codi
- * @return
+ * @return codi del pacient
  */
 public int getCodi() {
     return codi;
@@ -41,7 +41,7 @@ public int getCodi() {
 
 /**
  * Setter de codi
- * @param codi
+ * @param codi codi del pacient
  */
 public void setCodi(int codi) {
     this.codi = codi;
@@ -49,7 +49,7 @@ public void setCodi(int codi) {
 
 /**
  * Getter de nom
- * @return
+ * @return nom del pacient
  */
 public String getNom() {
     return nom;
@@ -58,7 +58,7 @@ public String getNom() {
 
 /**
  * Getter de edat
- * @return
+ * @return edat
  */
 public int getEdat() {
     return edat;
@@ -67,15 +67,15 @@ public int getEdat() {
 
 /**
  * Getter de alergia
- * @return
+ * @return si el pacient té alergia o no
  */
 public boolean isAlergia() {
     return alergia;
 }
 
 /**
- * Setter de alergia
- * @param alergia
+ * Setter de alergia 
+ * @param alergia 
  */
 public void setAlergia(boolean alergia) {
     this.alergia = alergia;
@@ -104,7 +104,7 @@ public String toString() {
 /**
  * Mètode incrementarUrgencia de la classe Pacient
  * @param punts
- * @return
+ * @return grau d'urgencia
  */
 public double incrementarUrgencia(double punts){
     grauUrgencia=grauUrgencia+punts;
@@ -113,7 +113,7 @@ public double incrementarUrgencia(double punts){
 
 /**
  * Mètode copia de la classe Pacient
- * @return
+ * @return copia del pacient
  */
 public pacient copia(){
 
@@ -126,7 +126,7 @@ public pacient copia(){
 
 /**
  * Setter de grauUrgencia
- * @param grauUrgencia
+ * @param grauUrgencia 
  */
 public void setGrauUrgencia(double grauUrgencia) {
     this.grauUrgencia = grauUrgencia;
@@ -134,7 +134,7 @@ public void setGrauUrgencia(double grauUrgencia) {
 
 /**
  * Getter de grauUrgencia
- * @return
+ * @return grau urgencia 
  */
 public double getGrauUrgencia() {
     return grauUrgencia;

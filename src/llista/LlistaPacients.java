@@ -15,7 +15,7 @@ public class LlistaPacients implements Serializable{
 
     /**
      * Constructor de la llista de pacients
-     * @param mida
+     * @param mida   el nombre max de pacients
      */
     public LlistaPacients(int mida){
         llista = new pacient[mida];
@@ -265,7 +265,7 @@ public class LlistaPacients implements Serializable{
     /**
      * Carrega la informació de la sala a partir d'un fitxer
      * @param nomFitxer
-     * @return
+     * @return l'objecte carregat des del fitxer
      * @throws IOException
      * @throws ClassNotFoundException
      */
@@ -277,7 +277,7 @@ public class LlistaPacients implements Serializable{
 
     /**
      * Getter de nombre de pacients total de la llista
-     * @return
+     * @return nombre de pacients total de la llista
      */
     public int getNumPacients() {
         return numPacients;

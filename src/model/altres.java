@@ -25,7 +25,7 @@ public altres(String nom, int edat, boolean alergia, String e ){
 
 /**
  * Getter de l'explicació
- * @return
+ * @return una explicacio de l'estat del pacient
  */
 public String getExplicacio() {
     return explicacio;
@@ -34,7 +34,7 @@ public String getExplicacio() {
 
 /**
  * Setter de l'explicació
- * @param explicacio
+ * @param explicacio 
  */
 public void setExplicacio(String explicacio) {
     this.explicacio = explicacio;

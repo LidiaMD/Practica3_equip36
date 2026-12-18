@@ -10,7 +10,7 @@ private String zonaLesio;
 
 /**
  * Constructor de la classe Traumatologia
- * @param nom
+ * @param nom 
  * @param edat
  * @param alergia
  * @param zonaLesio
@@ -23,7 +23,7 @@ public traumatologia(String nom, int edat, boolean alergia, String zonaLesio ){
 
 /**
  * Getter de la zona de la lesió
- * @return
+ * @return la zona lesionada
  */
 public String getZonaLesio() {
   return zonaLesio;
@@ -39,7 +39,7 @@ public void setZonaLesio(String zonaLesio) {
 
 /**
  * Mètode toString de la classe Traumatologia
- * @return
+ * @return to String de la classe Traumatologia
  */
 @Override
 public String toString() {

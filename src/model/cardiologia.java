@@ -37,7 +37,7 @@ public class cardiologia extends pacient {
 
     /**
      * Getter de minuts
-     * @return
+     * @return els minuts des del començament de les simptomes del pacient
      */
     public int getMinuts() {
         return minuts;

@@ -28,7 +28,7 @@ public ginecologia(String nom, int edat, boolean alergia,  boolean esPrimerFill,
 
 /**
  * Getter de esPrimerFill
- * @return
+ * @return  true si és primer fill i false en cas contrari
  */
 public boolean EsPrimerFill() {
     return esPrimerFill;
@@ -43,7 +43,7 @@ public void setEsPrimerFill(boolean esPrimerFill) {
 }
 /**
  * Getter de diabetesGestional
- * @return
+ * @return true si té diabetis i false si no
  */
 public boolean EsDiabetisGestional() {
     return diabetesGestional;

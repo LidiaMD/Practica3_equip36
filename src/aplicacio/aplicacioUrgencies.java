@@ -101,21 +101,21 @@ public class aplicacioUrgencies{
                     while(!AlergiaCorrecte){
                     try{
                          alergia=teclat.nextLine();
-                         if(alergia.equalsIgnoreCase("true")){
+                         if((alergia.equalsIgnoreCase("true"))||(alergia.equalsIgnoreCase("Sí"))){
                             alergiaBoolea = true;
                             AlergiaCorrecte = true;
                          }
-                         else if(alergia.equalsIgnoreCase("false")){
+                         else if((alergia.equalsIgnoreCase("false"))||(alergia.equalsIgnoreCase("No"))){
                             alergiaBoolea = false;
                             AlergiaCorrecte = true;
                          }
                          else{
-                            throw new LlistaPacientsException("Introdueix (true/false)");
+                            throw new LlistaPacientsException("Introdueix (true/false) o (Sí/No)");
                          }
                         
                     }
                     catch(NumberFormatException e){
-                        System.out.println("Introdueix un valor vàlid (true/false).");
+                        System.out.println("Introdueix un valor vàlid (true/false) o (Sí/No).");
                     }
                     catch(LlistaPacientsException e){
                         System.out.println(e.getMessage());
@@ -153,7 +153,7 @@ public class aplicacioUrgencies{
                     switch(especialitat){
                         case 1:
                             //pregunta primer fill
-                            System.out.println("Es el primer fill? (true/false)");
+                            System.out.println("Es el primer fill? (true/false) o (Sí/No)");
             
                             boolean esPrimerFill = false;
                             String Fill;
@@ -162,22 +162,22 @@ public class aplicacioUrgencies{
                     while(!PrimerFillCorrecte){
                     try{
                          Fill=teclat.nextLine();
-                         if(Fill.equalsIgnoreCase("true")){
+                         if(Fill.equalsIgnoreCase("true") || Fill.equalsIgnoreCase("Sí")){
                             esPrimerFill = true;
                             PrimerFillCorrecte = true;
                          }
-                         else if(Fill.equalsIgnoreCase("false")){
+                         else if(Fill.equalsIgnoreCase("false") || Fill.equalsIgnoreCase("No")){
                             esPrimerFill = false;
                             PrimerFillCorrecte = true;
                          }
                          else{
-                            throw new LlistaPacientsException("Introdueix (true/false)");
+                            throw new LlistaPacientsException("Introdueix (true/false) o (Sí/No)");
                          }
                         
                      
                         }
                         catch(NumberFormatException e){
-                        System.out.println("Introdueix un valor vàlid (true/false).");
+                        System.out.println("Introdueix un valor vàlid (true/false) o (Sí/No).");
                         }
                         catch(LlistaPacientsException e){
                         System.out.println(e.getMessage());
@@ -188,7 +188,7 @@ public class aplicacioUrgencies{
         
 
                             //pregunta diabetis
-                            System.out.println("Té diabetis? (true/false)");
+                            System.out.println("Té diabetis? (true/false) o (Sí/No)");
 
                             boolean diabetisGestional = false;
                             String diabetis;
@@ -196,20 +196,20 @@ public class aplicacioUrgencies{
                     while(!DiabetisCorrecte){
                     try{
                          diabetis=teclat.nextLine();
-                         if(diabetis.equalsIgnoreCase("true")){
+                         if(diabetis.equalsIgnoreCase("true") || diabetis.equalsIgnoreCase("Sí")){
                             diabetisGestional = true;
                             DiabetisCorrecte = true;
                          }
-                         else if(diabetis.equalsIgnoreCase("false")){
+                         else if(diabetis.equalsIgnoreCase("false") || diabetis.equalsIgnoreCase("No")){
                             diabetisGestional = false;
                             DiabetisCorrecte = true;
                          }
                          else{
-                            throw new LlistaPacientsException("Introdueix (true/false)");
+                            throw new LlistaPacientsException("Introdueix (true/false) o (Sí/No)");
                          }
                         }
                          catch(NumberFormatException e){
-                          System.out.println("Introdueix un valor vàlid (true/false).");
+                          System.out.println("Introdueix un valor vàlid (true/false) o (Sí/No).");
                          }catch(LlistaPacientsException e){
                            System.out.println(e.getMessage());
                          }
@@ -483,7 +483,7 @@ public class aplicacioUrgencies{
                         
                     }
                         int n = llistaPac.QuantsPacientsEspecialitat(tipus);
-                        System.out.println("Hi ha "+ n+ " pacients de "+ tipus);
+                        System.out.println("Hi ha "+ n+ " pacients de l'especialitat "+ tipus);
                      }
                 
                     break;
@@ -566,7 +566,7 @@ public class aplicacioUrgencies{
                         System.out.println("No hi ha cap pacient a la sala");
                     }
                     else{
-                        System.out.println("Hi ha " + llistaPac.quantsDiabetisGestacional());
+                        System.out.println("Hi ha " + llistaPac.quantsDiabetisGestacional()+ " pacients amb diabetis gestacional.");
                     }
                     break;
             }
